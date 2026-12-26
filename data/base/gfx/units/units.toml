@@ -1,0 +1,141 @@
+# Complete 19-Class HD Chibi Unit Sprites for data/zh_tw (extends = "../base")
+# Format: docs/ASSETS.md
+# Layout: 4 columns = facing down, up, left, right; 6 rows = 0-3 walk (0=idle), 4 attack, 5 hurt.
+# Sheet files: gfx/units/<key>_player.png (blue), <key>_ally.png (green), <key>_enemy.png (red).
+
+# --- Existing 3 HD Classes (from shin-eiketsuden-assets) ---
+[sprites.short_infantry]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.light_cavalry]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.archer]
+frame = [96, 96]
+anchor = [48, 95]
+
+# --- New HD Classes (generated in shin-eiketsuden-full) ---
+[sprites.long_infantry]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.chariot]
+frame = [128, 96]
+anchor = [64, 95]
+
+[sprites.heavy_cavalry]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.guard_cavalry]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.crossbow]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.catapult]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.bandit]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.brigand]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.outlaw]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.martial]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.tribe]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.beast]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.supply]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.band]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.sorcerer]
+frame = [96, 96]
+anchor = [48, 95]
+
+[sprites.civilian]
+frame = [96, 96]
+anchor = [48, 95]
+
+# ---- Named officers (written by tools/zh_tw/heroes.py) ----
+# One sheet for all sides; `head` is the line of a frame the head starts on.
+
+[sprites.hero_liu_bei]
+one_sheet = true
+frame = [124, 96]
+anchor = [62, 91]
+head = 5
+[officers.liu_bei]
+"*" = "hero_liu_bei"
+
+[sprites.hero_guan_yu]
+one_sheet = true
+frame = [132, 108]
+anchor = [66, 104]
+head = 12
+[officers.guan_yu]
+"*" = "hero_guan_yu"
+
+[sprites.hero_zhang_fei]
+one_sheet = true
+frame = [132, 106]
+anchor = [66, 102]
+head = 9
+[officers.zhang_fei]
+"*" = "hero_zhang_fei"
+
+[sprites.hero_hua_xiong]
+one_sheet = true
+frame = [136, 108]
+anchor = [68, 102]
+head = 9
+[officers.hua_xiong]
+"*" = "hero_hua_xiong"
+
+[sprites.hero_hu_zhen]
+one_sheet = true
+frame = [116, 98]
+anchor = [58, 93]
+head = 6
+[officers.hu_zhen]
+"*" = "hero_hu_zhen"
+
+[sprites.hero_zhao_cen]
+one_sheet = true
+frame = [136, 100]
+anchor = [68, 95]
+head = 9
+[officers.zhao_cen]
+"*" = "hero_zhao_cen"
+
+[sprites.hero_li_su]
+one_sheet = true
+frame = [104, 96]
+anchor = [52, 91]
+head = 4
+[officers.li_su]
+"*" = "hero_li_su"

@@ -1,0 +1,658 @@
+# 繁體中文版（台灣用語）：只有名稱與說明是中文，數值與 data/base 的同名檔案完全相同。
+# The numbers must stay identical to data/base (checked by tools/zh_tw/check_pack.py).
+#
+# Items of the base pack (`ItemDef` in crates/hero-core/src/data.rs), after the PC original.
+#
+# Equipment: an officer has one weapon, one war manual (armor slot) and one accessory (horse or
+# regeneration treasure). In the PC original anyone may carry anything, so no item restricts `families`.
+#
+# Prices (shop price; an item sells for half):
+#  * Consumables and class-up items: PC prices where documented (콩 100, 초열서 50, 원대서/원부서/원군서
+#    500/1,000/2,000, 차 1,200, 폭탄 500, class-up items 200-800); otherwise the console price of the
+#    equivalent item, or (design) a price in line with its tier.
+#  * Treasures (weapons, war manuals, horses, regeneration treasures, class-change books) are never sold in
+#    any shop (`shop` lists in campaign.toml decide what is for sale). Their price only sets the sell value:
+#    3,820 sells for 1,910, the value the original pays for such treasures.
+#
+# Healing food restores exactly the base amount of the matching strategy (strategies.toml), so a strategy
+# cast by a capable officer always heals more than the item, as in the original. Scrolls cast their
+# strategy with the user's INT and no MP cost.
+#
+# Icon keys (gfx/ui/icons.toml): item_sword, item_spear, item_blade, item_halberd, item_book (war
+# manuals and class-change books), item_horse, item_report, item_edict, item_seal, item_bean, item_wheat,
+# item_rice, item_wine, item_medicine, item_scroll_fire, item_scroll_water, item_scroll_earth,
+# item_scroll_confuse, item_scroll (the great heal and morale scrolls), item_bomb, item_classup.
+
+# ---------------------------------------------------------------------------------------------------
+# Weapons (무기) - ATK +10% .. +24%; only the equipped weapon counts.
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "serpent_spear"
+name = "丈八蛇矛"
+kind = "weapon"
+price = 3820
+atk_pct = 110
+icon = "item_spear"
+desc = "矛刃如蛇身蜿蜒的長矛。攻擊力提升 10%。"
+
+[[item]]
+id = "seven_star_sword"
+name = "七星劍"
+kind = "weapon"
+price = 3820
+atk_pct = 110
+icon = "item_sword"
+desc = "劍脊刻有七星的寶劍。攻擊力提升 10%。"
+
+[[item]]
+id = "three_point_blade"
+name = "三尖刀"
+kind = "weapon"
+price = 3820
+atk_pct = 110
+icon = "item_blade"
+desc = "刀尖分為三岔的大刀。攻擊力提升 10%。"
+
+[[item]]
+id = "green_dragon_blade"
+name = "青龍偃月刀"
+kind = "weapon"
+price = 3820
+atk_pct = 112
+icon = "item_blade"
+desc = "彎月般的刀身刻有青龍，重達八十二斤的大刀。攻擊力提升 12%。"
+
+[[item]]
+id = "heaven_sword"
+name = "倚天劍"
+kind = "weapon"
+price = 3820
+atk_pct = 114
+icon = "item_sword"
+desc = "長可倚天、鋒利無比的名劍。攻擊力提升 14%。"
+
+[[item]]
+id = "twin_swords"
+name = "雌雄雙股劍"
+kind = "weapon"
+price = 3820
+atk_pct = 116
+icon = "item_sword"
+desc = "一雌一雄成對鑄成的雙劍。攻擊力提升 16%。"
+
+[[item]]
+id = "sky_piercer"
+name = "方天畫戟"
+kind = "weapon"
+price = 3820
+atk_pct = 118
+icon = "item_halberd"
+desc = "附有月牙刃的華麗長戟，天下無雙的猛將所用的兵器。攻擊力提升 18%。"
+
+[[item]]
+id = "blue_steel_sword"
+name = "青釭劍"
+kind = "weapon"
+price = 3820
+atk_pct = 120
+icon = "item_sword"
+desc = "削鐵如泥的寶劍。攻擊力提升 20%。"
+
+[[item]]
+id = "hero_sword"
+name = "英傑劍"
+kind = "weapon"
+price = 3820
+atk_pct = 122
+icon = "item_sword"
+desc = "唯有英雄豪傑才配得上的寶劍。攻擊力提升 22%。"
+
+[[item]]
+id = "conqueror_sword"
+name = "霸者劍"
+kind = "weapon"
+price = 3820
+atk_pct = 124
+icon = "item_sword"
+desc = "稱霸天下之人所持的劍，最強的武器。攻擊力提升 24%。"
+
+# ---------------------------------------------------------------------------------------------------
+# War manuals (병법서) - DEF +15% .. +22%
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "liu_tao"
+name = "六韜"
+kind = "armor"
+price = 3820
+def_pct = 115
+icon = "item_book"
+desc = "相傳為姜太公所留的兵書。防禦力提升 15%。"
+
+[[item]]
+id = "san_lue"
+name = "三略"
+kind = "armor"
+price = 3820
+def_pct = 115
+icon = "item_book"
+desc = "相傳為黃石公所傳的兵書。防禦力提升 15%。"
+
+[[item]]
+id = "mengde_book"
+name = "孟德新書"
+kind = "armor"
+price = 3820
+def_pct = 115
+icon = "item_book"
+desc = "某位權臣親手編纂的新兵書。防禦力提升 15%。"
+
+[[item]]
+id = "wuzi"
+name = "吳子兵法"
+kind = "armor"
+price = 3820
+def_pct = 120
+icon = "item_book"
+desc = "戰國名將吳起的兵書。防禦力提升 20%。"
+
+[[item]]
+id = "sunzi"
+name = "孫子兵法"
+kind = "armor"
+price = 3820
+def_pct = 122
+icon = "item_book"
+desc = "孫武所著，被奉為兵家至寶的兵書。防禦力提升 22%。"
+
+# ---------------------------------------------------------------------------------------------------
+# Horses (명마) - movement bonus
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "yellow_flash"
+name = "爪黃飛電"
+kind = "accessory"
+price = 3820
+move_bonus = 1
+icon = "item_horse"
+desc = "奔馳如電的名馬。移動力 +1。"
+
+[[item]]
+id = "dilu"
+name = "的盧"
+kind = "accessory"
+price = 3820
+move_bonus = 2
+icon = "item_horse"
+desc = "額上有白斑的駿馬，傳說會為主人招來災禍。移動力 +2。"
+
+[[item]]
+id = "red_hare"
+name = "赤兔馬"
+kind = "accessory"
+price = 3820
+move_bonus = 3
+icon = "item_horse"
+desc = "日行千里的赤色名馬。移動力 +3。"
+
+# ---------------------------------------------------------------------------------------------------
+# Regeneration treasures (회복 보물) - restore troops and/or morale at the start of each own phase,
+# as much as a village does.
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "relief_report"
+name = "援軍報告"
+kind = "accessory"
+price = 3820
+regen_hp = 10
+icon = "item_report"
+desc = "記載援軍將至的文書。持有的部隊每回合會恢復少許兵力。"
+
+[[item]]
+id = "imperial_edict"
+name = "敕命書"
+kind = "accessory"
+price = 3820
+regen_morale = 10
+icon = "item_edict"
+desc = "寫有天子敕命的文書。持有的部隊每回合會恢復少許士氣。"
+
+[[item]]
+id = "imperial_seal"
+name = "玉璽"
+kind = "accessory"
+price = 3820
+regen_hp = 10
+regen_morale = 10
+icon = "item_seal"
+desc = "天子的印璽。持有的部隊每回合會恢復少許兵力與士氣。"
+
+# ---------------------------------------------------------------------------------------------------
+# Healing consumables (회복 도구) - used on the user or an orthogonally adjacent friendly unit.
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "bean"
+name = "豆"
+kind = "consumable"
+price = 100
+effects = [{ type = "heal", power = 400 }]
+battle_use = true
+icon = "item_bean"
+desc = "略微恢復一支部隊的兵力（400）。"
+
+[[item]]
+id = "wheat"
+name = "麥"
+kind = "consumable"
+price = 250
+effects = [{ type = "heal", power = 800 }]
+battle_use = true
+icon = "item_wheat"
+desc = "恢復一支部隊的兵力（800）。"
+
+[[item]]
+id = "rice"
+name = "米"
+kind = "consumable"
+price = 600
+effects = [{ type = "heal", power = 1200 }]
+battle_use = true
+icon = "item_rice"
+desc = "大幅恢復一支部隊的兵力（1200）。"
+
+[[item]]
+id = "wine"
+name = "酒"
+kind = "consumable"
+price = 120
+effects = [{ type = "morale", amount = 20 }]
+battle_use = true
+icon = "item_wine"
+desc = "略微恢復一支部隊的士氣（20）。"
+
+[[item]]
+id = "fine_wine"
+name = "特級酒"
+kind = "consumable"
+price = 400
+effects = [{ type = "morale", amount = 35 }]
+battle_use = true
+icon = "item_wine"
+desc = "恢復一支部隊的士氣（35）。"
+
+[[item]]
+id = "baijiu"
+name = "老白乾"
+kind = "consumable"
+price = 800
+effects = [{ type = "morale", amount = 50 }]
+battle_use = true
+icon = "item_wine"
+desc = "濃烈的白酒。大幅恢復一支部隊的士氣（50）。"
+
+[[item]]
+id = "salve"
+name = "傷藥"
+kind = "consumable"
+price = 300
+effects = [{ type = "heal", power = 400 }, { type = "morale", amount = 20 }]
+battle_use = true
+icon = "item_medicine"
+desc = "塗抹傷口的藥。略微恢復一支部隊的兵力與士氣。"
+
+[[item]]
+id = "herbal_medicine"
+name = "湯藥"
+kind = "consumable"
+price = 700
+effects = [{ type = "heal", power = 800 }, { type = "morale", amount = 35 }]
+battle_use = true
+icon = "item_medicine"
+desc = "以珍貴藥材煎成的藥。恢復一支部隊的兵力與士氣。"
+
+[[item]]
+id = "tea"
+name = "茶"
+kind = "consumable"
+price = 1200
+effects = [{ type = "heal", power = 1200 }, { type = "morale", amount = 50 }]
+battle_use = true
+icon = "item_medicine"
+desc = "提振精神的名貴茶葉。大幅恢復一支部隊的兵力與士氣。"
+
+# ---------------------------------------------------------------------------------------------------
+# Strategy scrolls (책략서) - cast their strategy without MP. Attack scrolls earn EXP like the strategy.
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "scroll_scorch"
+name = "焦熱書"
+kind = "consumable"
+price = 50
+strategy = "scorch"
+battle_use = true
+icon = "item_scroll_fire"
+desc = "可施展焦熱的策略書，不消耗策略值。"
+
+[[item]]
+id = "scroll_fire_dragon"
+name = "火龍書"
+kind = "consumable"
+price = 250
+strategy = "fire_dragon"
+battle_use = true
+icon = "item_scroll_fire"
+desc = "可施展火龍的策略書。"
+
+[[item]]
+id = "scroll_hellfire"
+name = "業火書"
+kind = "consumable"
+price = 600
+strategy = "hellfire"
+battle_use = true
+icon = "item_scroll_fire"
+desc = "可施展業火的策略書。"
+
+[[item]]
+id = "scroll_whirlpool"
+name = "漩渦書"
+kind = "consumable"
+price = 50
+strategy = "whirlpool"
+battle_use = true
+icon = "item_scroll_water"
+desc = "可施展漩渦的策略書。"
+
+[[item]]
+id = "scroll_torrent"
+name = "濁流書"
+kind = "consumable"
+price = 250
+strategy = "torrent"
+battle_use = true
+icon = "item_scroll_water"
+desc = "可施展濁流的策略書。"
+
+[[item]]
+id = "scroll_tsunami"
+name = "海嘯書"
+kind = "consumable"
+price = 600
+strategy = "tsunami"
+battle_use = true
+icon = "item_scroll_water"
+desc = "可施展海嘯的策略書。"
+
+# (design) The Korean release names the earth scrolls off by one (its 설붕서 casts 산사태 and its
+# 산사태서 casts 토석류). We name every scroll after the strategy it casts to avoid that trap.
+[[item]]
+id = "scroll_rockfall"
+name = "落石書"
+kind = "consumable"
+price = 50
+strategy = "rockfall"
+battle_use = true
+icon = "item_scroll_earth"
+desc = "可施展落石的策略書。"
+
+[[item]]
+id = "scroll_landslide"
+name = "山崩書"
+kind = "consumable"
+price = 250
+strategy = "landslide"
+battle_use = true
+icon = "item_scroll_earth"
+desc = "可施展山崩的策略書。"
+
+[[item]]
+id = "scroll_mudflow"
+name = "土石流書"
+kind = "consumable"
+price = 600
+strategy = "mudflow"
+battle_use = true
+icon = "item_scroll_earth"
+desc = "可施展土石流的策略書。"
+
+[[item]]
+id = "scroll_fog"
+name = "濃霧書"
+kind = "consumable"
+price = 100
+strategy = "false_report"
+battle_use = true
+icon = "item_scroll_confuse"
+desc = "喚來濃霧的策略書。如同假情報，使附近的一支敵軍陷入混亂。"
+
+# (PC) The original reaches only as far as a tier-2 strategy; the engine uses the strategy's own reach.
+[[item]]
+id = "scroll_mirage"
+name = "氣象書"
+kind = "consumable"
+price = 300
+strategy = "false_troops"
+battle_use = true
+icon = "item_scroll_confuse"
+desc = "引發奇異天象的策略書。如同偽兵，使遠處的一支敵軍陷入混亂。"
+
+[[item]]
+id = "scroll_downpour"
+name = "豪雨書"
+kind = "consumable"
+price = 600
+strategy = "disguise"
+battle_use = true
+icon = "item_scroll_confuse"
+desc = "喚來傾盆大雨的策略書。如同偽裝，使目標格與其上下左右的敵軍陷入混亂。"
+
+[[item]]
+id = "scroll_great_encourage"
+name = "平氣書"
+kind = "consumable"
+price = 400
+strategy = "great_encourage"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大激勵的策略書，恢復周圍所有我軍的士氣。"
+
+[[item]]
+id = "scroll_great_cheer"
+name = "活氣書"
+kind = "consumable"
+price = 800
+strategy = "great_cheer"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大聲援的策略書。"
+
+[[item]]
+id = "scroll_great_inspire"
+name = "勇氣書"
+kind = "consumable"
+price = 1600
+strategy = "great_inspire"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大鼓舞的策略書。"
+
+[[item]]
+id = "scroll_great_aid"
+name = "援隊書"
+kind = "consumable"
+price = 500
+strategy = "great_aid"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大援助的策略書，恢復周圍所有我軍的兵力。"
+
+[[item]]
+id = "scroll_great_resupply"
+name = "援部書"
+kind = "consumable"
+price = 1000
+strategy = "great_resupply"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大補給的策略書。"
+
+[[item]]
+id = "scroll_great_relief"
+name = "援軍書"
+kind = "consumable"
+price = 2000
+strategy = "great_relief"
+battle_use = true
+icon = "item_scroll"
+desc = "可施展大救濟的策略書。"
+
+# (PC) The bomb gives no EXP in the original; here it earns EXP like any attack scroll.
+[[item]]
+id = "bomb"
+name = "炸彈"
+kind = "consumable"
+price = 500
+strategy = "blast"
+battle_use = true
+icon = "item_bomb"
+desc = "裝滿火藥的陶罐。不受地形與天候影響，重創兩格距離內的敵人。"
+
+# ---------------------------------------------------------------------------------------------------
+# Class-up items (병과 향상) - used in camp on an officer of the required level (classes.toml `promote`).
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "long_spear"
+name = "長槍"
+kind = "consumable"
+price = 300
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 15 以上的短兵升為長兵。"
+
+[[item]]
+id = "war_cart"
+name = "步兵車"
+kind = "consumable"
+price = 600
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 30 以上的長兵升為戰車。"
+
+[[item]]
+id = "repeater"
+name = "連弩"
+kind = "consumable"
+price = 350
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 15 以上的弓兵升為連弩兵。"
+
+[[item]]
+id = "stone_thrower"
+name = "投石機"
+kind = "consumable"
+price = 700
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 30 以上的連弩兵升為發石車。"
+
+[[item]]
+id = "horse_armor"
+name = "馬鎧"
+kind = "consumable"
+price = 400
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "給戰馬披掛的鎧甲。將等級 15 以上的輕騎兵升為重騎兵。"
+
+[[item]]
+id = "guard_armor"
+name = "近衛鎧"
+kind = "consumable"
+price = 800
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "近衛隊的鎧甲。將等級 30 以上的重騎兵升為親衛隊。"
+
+[[item]]
+id = "martial_manual"
+name = "武術教本"
+kind = "consumable"
+price = 200
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 15 以上的山賊升為凶賊。"
+
+[[item]]
+id = "chivalry_manual"
+name = "俠義教本"
+kind = "consumable"
+price = 400
+effects = [{ type = "promote" }]
+icon = "item_classup"
+desc = "將等級 30 以上的凶賊升為義賊。"
+
+# ---------------------------------------------------------------------------------------------------
+# Class-change books (병과 변환) - any level, always to the lowest tier of the new line; the lord
+# (fixed_class) cannot use them. Found in treasuries and events only.
+# ---------------------------------------------------------------------------------------------------
+
+[[item]]
+id = "sword_guide"
+name = "劍術指南書"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "short_infantry" }]
+icon = "item_book"
+desc = "將部隊改編為短兵。"
+
+[[item]]
+id = "archery_guide"
+name = "弓術指南書"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "archer" }]
+icon = "item_book"
+desc = "將部隊改編為弓兵。"
+
+[[item]]
+id = "riding_guide"
+name = "馬術指南書"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "light_cavalry" }]
+icon = "item_book"
+desc = "將部隊改編為輕騎兵。"
+
+[[item]]
+id = "medic_book"
+name = "青囊書"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "supply" }]
+icon = "item_book"
+desc = "記載名醫祕方的書。將部隊改編為輸送隊。"
+
+[[item]]
+id = "drum_kit"
+name = "鼓吹具"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "band" }]
+icon = "item_book"
+desc = "一套戰鼓與號角。將部隊改編為軍樂隊。"
+
+[[item]]
+id = "occult_book"
+name = "遁甲天書"
+kind = "consumable"
+price = 3820
+effects = [{ type = "change_class", to = "sorcerer" }]
+icon = "item_book"
+desc = "記載天地奧祕的祕笈。將部隊改編為咒術師。"

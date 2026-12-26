@@ -1,0 +1,520 @@
+# 繁體中文版（台灣用語）：只有名稱與說明是中文，數值與 data/base 的同名檔案完全相同。
+# The numbers must stay identical to data/base (checked by tools/zh_tw/check_pack.py).
+#
+# Strategies (책략) of the base pack (`StrategyDef` in crates/hero-core/src/data.rs): the 36 strategies of
+# the PC original in eight families, plus one item-only effect (`blast`, used by the bomb).
+# `name` is the Korean name players know from the Korean release; `hanja` is the name of the PC original
+# (so 해일 shows 津波 and 소용돌이 shows 渦潮). The scroll items in items.toml follow the same rule.
+#
+# mp, damage power, reach and area are PC values. Reach: range8 = the 3x3 square around the caster,
+# range12 = range8 plus the four tiles two steps straight out, range20 = the 5x5 square minus its corners.
+# Area: `cross` hits the aimed tile and its four neighbours (the 大 attack strategies and 위장),
+# `all_in_range` affects every friendly unit in reach, the caster included (the 大 heals).
+# Elements (PC): fire needs plain/grassland/forest/castle floor and fails in rain; water needs plain or a
+# bridge and deals +25% in rain; earth needs mountain or wasteland.
+#
+# (design) values:
+#  * Heal power. Only "원조 heals roughly 600-800" is documented. Healing is power + 2 * (INT * level / 50
+#    + INT) (docs/RULES.md §5), so power is the base: 원조 400, 보급 800, 구제 1200. The healing food items
+#    in items.toml restore exactly these bases, matching "items heal less than the strategy".
+#  * Morale amounts: the documented morale-down steps are about -20/-30/-40; the morale-up family uses
+#    +20/+35/+50.
+#  * Confusion lasts `turns = 2`: the countdown runs at the start of the confused unit's own phase, before
+#    it could act, so 2 means "loses its next phase" - the PC behaviour ("wears off after about a turn
+#    unless morale is low"). A value of 1 would expire before the victim ever lost an action.
+
+# ---------------------------------------------------------------------------------------------------
+# Fire (화계) - infantry line, martial artists, sorcerers
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "scorch"
+name = "焦熱"
+kind = "attack"
+mp = 4
+range = "range8"
+area = "single"
+target = "enemy"
+element = "fire"
+effects = [{ type = "damage", power = 200 }]
+fx = "fire"
+desc = "放火攻擊附近的一支敵軍。下雨時無法使用。"
+
+[[strategy]]
+id = "fire_dragon"
+name = "火龍"
+kind = "attack"
+mp = 8
+range = "range12"
+area = "single"
+target = "enemy"
+element = "fire"
+effects = [{ type = "damage", power = 600 }]
+fx = "fire"
+desc = "烈焰如龍翻騰，焚燒一支敵軍。"
+
+[[strategy]]
+id = "hellfire"
+name = "業火"
+kind = "attack"
+mp = 12
+range = "range20"
+area = "single"
+target = "enemy"
+element = "fire"
+effects = [{ type = "damage", power = 1000 }]
+fx = "fire"
+desc = "喚來地獄劫火，焚盡遠處的一支敵軍。"
+
+[[strategy]]
+id = "great_scorch"
+name = "大焦熱"
+kind = "attack"
+mp = 16
+range = "range8"
+area = "cross"
+target = "enemy"
+element = "fire"
+effects = [{ type = "damage", power = 200 }]
+fx = "fire"
+desc = "讓火勢蔓延到目標格與其上下左右，最多攻擊五支敵軍。"
+
+[[strategy]]
+id = "great_fire_dragon"
+name = "大火龍"
+kind = "attack"
+mp = 20
+range = "range12"
+area = "cross"
+target = "enemy"
+element = "fire"
+effects = [{ type = "damage", power = 600 }]
+fx = "fire"
+desc = "以巨大的火龍，同時焚燒目標格與其上下左右的敵軍。"
+
+# ---------------------------------------------------------------------------------------------------
+# Water (수계) - archer line, tribesmen, sorcerers
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "whirlpool"
+name = "漩渦"
+kind = "attack"
+mp = 6
+range = "range8"
+area = "single"
+target = "enemy"
+element = "water"
+effects = [{ type = "damage", power = 300 }]
+fx = "water"
+desc = "捲起急流攻擊附近的一支敵軍。下雨時威力增強。"
+
+[[strategy]]
+id = "torrent"
+name = "濁流"
+kind = "attack"
+mp = 10
+range = "range12"
+area = "single"
+target = "enemy"
+element = "water"
+effects = [{ type = "damage", power = 700 }]
+fx = "water"
+desc = "傾瀉滾滾濁水，沖垮一支敵軍。"
+
+[[strategy]]
+id = "tsunami"
+name = "海嘯"
+kind = "attack"
+mp = 14
+range = "range20"
+area = "single"
+target = "enemy"
+element = "water"
+effects = [{ type = "damage", power = 1100 }]
+fx = "water"
+desc = "掀起如山巨浪，吞沒遠處的一支敵軍。"
+
+[[strategy]]
+id = "great_whirlpool"
+name = "大漩渦"
+kind = "attack"
+mp = 18
+range = "range8"
+area = "cross"
+target = "enemy"
+element = "water"
+effects = [{ type = "damage", power = 300 }]
+fx = "water"
+desc = "以巨大的漩渦，同時攻擊目標格與其上下左右的敵軍。"
+
+[[strategy]]
+id = "great_torrent"
+name = "大濁流"
+kind = "attack"
+mp = 22
+range = "range12"
+area = "cross"
+target = "enemy"
+element = "water"
+effects = [{ type = "damage", power = 700 }]
+fx = "water"
+desc = "以洶湧的濁流，同時沖垮目標格與其上下左右的敵軍。"
+
+# ---------------------------------------------------------------------------------------------------
+# Earth (지계) - bandit line, sorcerers
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "rockfall"
+name = "落石"
+kind = "attack"
+mp = 8
+range = "range8"
+area = "single"
+target = "enemy"
+element = "earth"
+effects = [{ type = "damage", power = 400 }]
+fx = "rock"
+desc = "滾落岩石，攻擊位於山地或荒地的一支敵軍。"
+
+[[strategy]]
+id = "landslide"
+name = "山崩"
+kind = "attack"
+mp = 12
+range = "range12"
+area = "single"
+target = "enemy"
+element = "earth"
+effects = [{ type = "damage", power = 800 }]
+fx = "rock"
+desc = "使山坡崩塌，將一支敵軍埋入土石之中。"
+
+[[strategy]]
+id = "mudflow"
+name = "土石流"
+kind = "attack"
+mp = 16
+range = "range20"
+area = "single"
+target = "enemy"
+element = "earth"
+effects = [{ type = "damage", power = 1200 }]
+fx = "rock"
+desc = "引發土石奔流，席捲遠處的一支敵軍。"
+
+[[strategy]]
+id = "great_rockfall"
+name = "大落石"
+kind = "attack"
+mp = 20
+range = "range8"
+area = "cross"
+target = "enemy"
+element = "earth"
+effects = [{ type = "damage", power = 400 }]
+fx = "rock"
+desc = "滾落成堆的岩石，同時攻擊目標格與其上下左右的敵軍。"
+
+[[strategy]]
+id = "great_landslide"
+name = "大山崩"
+kind = "attack"
+mp = 24
+range = "range12"
+area = "cross"
+target = "enemy"
+element = "earth"
+effects = [{ type = "damage", power = 800 }]
+fx = "rock"
+desc = "引發巨大的山崩，同時掩埋目標格與其上下左右的敵軍。"
+
+# ---------------------------------------------------------------------------------------------------
+# Confusion (혼란) - usable on any terrain; a confused unit cannot move or act.
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "false_report"
+name = "假情報"
+kind = "support"
+mp = 8
+range = "range8"
+area = "single"
+target = "enemy"
+effects = [{ type = "status", status = "confused", turns = 2 }]
+fx = "confuse"
+desc = "散布謠言，使附近的一支敵軍陷入混亂。"
+
+[[strategy]]
+id = "false_troops"
+name = "偽兵"
+kind = "support"
+mp = 16
+range = "range20"
+area = "single"
+target = "enemy"
+effects = [{ type = "status", status = "confused", turns = 2 }]
+fx = "confuse"
+desc = "虛設疑兵，使遠處的一支敵軍陷入混亂。"
+
+[[strategy]]
+id = "disguise"
+name = "偽裝"
+kind = "support"
+mp = 24
+range = "range8"
+area = "cross"
+target = "enemy"
+effects = [{ type = "status", status = "confused", turns = 2 }]
+fx = "confuse"
+desc = "派喬裝的士兵混入敵陣，使目標格與其上下左右的敵軍陷入混亂。"
+
+# ---------------------------------------------------------------------------------------------------
+# Morale down (사기 저하) - the effect grows with the caster's level lead (docs/RULES.md §5).
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "harass"
+name = "牽制"
+kind = "support"
+mp = 4
+range = "range8"
+area = "single"
+target = "enemy"
+effects = [{ type = "morale", amount = -20 }]
+fx = "morale_down"
+desc = "虛張聲勢，略微降低附近一支敵軍的士氣。"
+
+[[strategy]]
+id = "provoke"
+name = "挑釁"
+kind = "support"
+mp = 8
+range = "range12"
+area = "single"
+target = "enemy"
+effects = [{ type = "morale", amount = -30 }]
+fx = "morale_down"
+desc = "以叫罵與嘲弄，降低一支敵軍的士氣。"
+
+[[strategy]]
+id = "intimidate"
+name = "威壓"
+kind = "support"
+mp = 16
+range = "range20"
+area = "single"
+target = "enemy"
+effects = [{ type = "morale", amount = -40 }]
+fx = "morale_down"
+desc = "以壓倒性的氣勢，大幅降低遠處一支敵軍的士氣。"
+
+# ---------------------------------------------------------------------------------------------------
+# Morale recovery (사기 회복)
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "encourage"
+name = "激勵"
+kind = "heal"
+mp = 4
+range = "range8"
+area = "single"
+target = "ally"
+effects = [{ type = "morale", amount = 20 }]
+fx = "morale_up"
+desc = "激勵附近的一支我軍，略微恢復士氣。"
+
+[[strategy]]
+id = "cheer"
+name = "聲援"
+kind = "heal"
+mp = 8
+range = "range12"
+area = "single"
+target = "ally"
+effects = [{ type = "morale", amount = 35 }]
+fx = "morale_up"
+desc = "擂鼓聲援一支我軍，恢復士氣。"
+
+[[strategy]]
+id = "inspire"
+name = "鼓舞"
+kind = "heal"
+mp = 12
+range = "range20"
+area = "single"
+target = "ally"
+effects = [{ type = "morale", amount = 50 }]
+fx = "morale_up"
+desc = "振奮遠至數格外的一支我軍，大幅恢復士氣。"
+
+[[strategy]]
+id = "great_encourage"
+name = "大激勵"
+kind = "heal"
+mp = 16
+range = "range8"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "morale", amount = 20 }]
+fx = "morale_up"
+desc = "略微恢復周圍所有我軍（含自己）的士氣。"
+
+[[strategy]]
+id = "great_cheer"
+name = "大聲援"
+kind = "heal"
+mp = 24
+range = "range12"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "morale", amount = 35 }]
+fx = "morale_up"
+desc = "恢復大範圍內所有我軍（含自己）的士氣。"
+
+[[strategy]]
+id = "great_inspire"
+name = "大鼓舞"
+kind = "heal"
+mp = 32
+range = "range20"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "morale", amount = 50 }]
+fx = "morale_up"
+desc = "大幅恢復極大範圍內所有我軍（含自己）的士氣。"
+
+# ---------------------------------------------------------------------------------------------------
+# Troop recovery (병력 회복) - halved on targets whose morale is below 30.
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "aid"
+name = "援助"
+kind = "heal"
+mp = 6
+range = "range8"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 400 }]
+fx = "heal"
+desc = "略微恢復附近一支我軍的兵力。"
+
+[[strategy]]
+id = "resupply"
+name = "補給"
+kind = "heal"
+mp = 10
+range = "range12"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 800 }]
+fx = "heal"
+desc = "送去糧草與兵員，恢復一支我軍的兵力。"
+
+[[strategy]]
+id = "relief"
+name = "救濟"
+kind = "heal"
+mp = 14
+range = "range20"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 1200 }]
+fx = "heal"
+desc = "大幅恢復一支我軍的兵力，遠處也能送達。"
+
+[[strategy]]
+id = "great_aid"
+name = "大援助"
+kind = "heal"
+mp = 24
+range = "range8"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "heal", power = 400 }]
+fx = "heal"
+desc = "略微恢復周圍所有我軍（含自己）的兵力。"
+
+[[strategy]]
+id = "great_resupply"
+name = "大補給"
+kind = "heal"
+mp = 32
+range = "range12"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "heal", power = 800 }]
+fx = "heal"
+desc = "恢復大範圍內所有我軍（含自己）的兵力。"
+
+[[strategy]]
+id = "great_relief"
+name = "大救濟"
+kind = "heal"
+mp = 40
+range = "range20"
+area = "all_in_range"
+target = "ally"
+effects = [{ type = "heal", power = 1200 }]
+fx = "heal"
+desc = "大幅恢復極大範圍內所有我軍（含自己）的兵力。"
+
+# ---------------------------------------------------------------------------------------------------
+# Troop and morale recovery (병력·사기 회복) - sorcerers only.
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "nurse"
+name = "看護"
+kind = "heal"
+mp = 12
+range = "range8"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 400 }, { type = "morale", amount = 20 }]
+fx = "heal"
+desc = "同時恢復附近一支我軍的兵力與士氣。"
+
+[[strategy]]
+id = "cure"
+name = "治癒"
+kind = "heal"
+mp = 20
+range = "range12"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 800 }, { type = "morale", amount = 35 }]
+fx = "heal"
+desc = "充分恢復一支我軍的兵力與士氣。"
+
+[[strategy]]
+id = "revive"
+name = "救命"
+kind = "heal"
+mp = 28
+range = "range20"
+area = "single"
+target = "ally"
+effects = [{ type = "heal", power = 1200 }, { type = "morale", amount = 50 }]
+fx = "heal"
+desc = "大幅恢復一支我軍的兵力與士氣，遠處也能施展。"
+
+# ---------------------------------------------------------------------------------------------------
+# Item-only effect: no class learns it; the bomb item (items.toml) casts it. (PC: about 1,500 damage and
+# a third of the morale, usable on any terrain and in any weather, two tiles of reach.)
+# ---------------------------------------------------------------------------------------------------
+
+[[strategy]]
+id = "blast"
+name = "爆炸"
+kind = "attack"
+mp = 0
+range = "range12"
+area = "single"
+target = "enemy"
+effects = [{ type = "damage", power = 1500 }, { type = "morale", amount = -30 }]
+fx = "fire"
+desc = "引爆火藥，不受地形與天候影響，重創一支敵軍。炸彈專用。"

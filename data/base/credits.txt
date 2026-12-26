@@ -1,0 +1,55 @@
+# 復刻版三國傳 試玩版
+
+## 引擎
+Eiketsuden Reloaded contributors（原始引擎）
+GPL-3.0-or-later
+https://github.com/jeiel85/eiketsuden-reloaded
+
+## 劇本與資料
+Eiketsuden Reloaded contributors
+故事與台詞依據公版小說《三國演義》（羅貫中）重新撰寫，並改寫為台灣繁體中文。
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+## 高清美術
+武將頭像、Q 版兵種、汜水關地圖、單挑背景與標題圖
+本專案原創高清素材包（以 AI 影像工具製作）
+
+## 虎牢關地圖、城鎮與劇情場景、武將專屬造型
+為本專案以 Google Gemini 產生的原創圖像（只以上述高清美術為參考）
+
+## 介面、圖示、特效與通用單挑騎將
+為本專案以程式繪製的原創圖像 — CC0（通用單挑騎將由上述兵種圖加工而成）
+
+## 音樂
+"Shenyang", "Asian Drums", "Nu Flute", "Ishikari Lore", "Mountain Emperor", "Five Armies"
+Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+
+"Views From Atop the Jade Kings Throne" — Hitctrl (OpenGameArt.org), CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+"Samurai Nights" — Majadroid (OpenGameArt.org), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+"Generic 2 minute Asian Arrangement" — Spring Spring (OpenGameArt.org), CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+"10 fanfares" — Spring Spring (OpenGameArt.org), CC0
+"Death of a Ninja (Game Over)" — Joth (OpenGameArt.org), CC0
+所有曲目皆經過剪輯、調整音量並重新編碼。
+
+## 沿用基本資料包的圖像
+Ninja Adventure Asset Pack — Pixel-Boy, AAA (CC0)
+Mini World Sprites — Shade (CC0)
+Toen's Medieval Strategy Sprite Pack — Andre Mari Coppola (Toen), CC BY 4.0（改色並重新組合）
+https://creativecommons.org/licenses/by/4.0/
+背景畫作的出處列於基本資料包的 credits.txt 與 CREDITS.md
+
+## 音效
+Ninja Adventure Asset Pack — Pixel-Boy, AAA (CC0)
+
+## 字型
+Eik Serif TC — 改自 Noto Serif TC（Google / Adobe），SIL Open Font License 1.1
+Eik Sans TC — 改自 Noto Sans TC（Adobe / Google），SIL Open Font License 1.1
+Galmuri — Minseo Lee (quiple)，SIL Open Font License 1.1（顯示韓文時使用）
+
+完整的出處與授權請見 CREDITS.md
+https://github.com/jeiel85/eiketsuden-reloaded/blob/main/CREDITS.md

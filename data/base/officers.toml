@@ -1,0 +1,1381 @@
+# 繁體中文版（台灣用語）：只有名稱與說明是中文，數值與 data/base 的同名檔案完全相同。
+# The numbers must stay identical to data/base (checked by tools/zh_tw/check_pack.py).
+#
+# Named officers of the base pack (`OfficerDef` in crates/hero-core/src/data.rs).
+#
+# Sources and conventions:
+#  * Player-side officers: class, joining level and 무력/지력/통솔 (str/int/lead) from the community
+#    roster of the original (the stats are the same on every platform). The three brothers start at
+#    level 1 as in the PC original.
+#  * Enemy and allied officers of the prologue and chapter 1: str/lead from the community table of PC
+#    stat corrections; levels from the PC walkthrough where it names them (otherwise the console level
+#    lowered to the PC scale). Values the sources do not give are (design) and marked as such.
+#  * `level` is the level at the officer's first appearance; battles may override it per spawn.
+#    Joining levels follow the PC scale (the brothers start at level 1, chapter-1 recruits join
+#    around levels 4-13), not the higher console levels.
+#  * Officers invented by KOEI for the original game are deliberately NOT part of this pack
+#    (docs/DECISIONS.md D3). Chapter 1 of the original has nine of them; their story slots are
+#    filled like this:
+#      Guangchuan recruits (infantry, bandit)  -> tian_yu (田豫, historical) and lian_biao (ours)
+#      Xindu garrison captain (martial artist) -> yue_lin (ours)
+#      Gongsun Zan's officer at Julu           -> tian_kai (田楷, historical)
+#      Gongsun Zan's officer cut down at Jieqiao -> an unnamed general, as in the novel (no entry)
+#      Kong Rong's officer at Beihai           -> zong_bao (宗寶, novel)
+#      Mount Tai bandit chief                  -> chang_xi (昌豨, historical)
+#      Xiaqiu and Pengcheng bandit chiefs      -> shi_meng and xia_kun (ours)
+#    The Jieqiao archer of Gongsun Zan's army is shan_jing (單經, historical). Characters written
+#    for this remake say so in their bio.
+#  * Bios are our own one- or two-line summaries.
+
+# ===================================================================================================
+# Liu Bei's army
+# ===================================================================================================
+
+[[officer]]
+id = "liu_bei"
+name = "劉備"
+courtesy = "玄德"
+class = "short_infantry"
+level = 1
+str = 75
+int = 64
+lead = 91
+lord = true
+fixed_class = true
+bio = "出身涿縣、以織蓆販履為生的漢室遠裔。以仁德聚攏人心，與兩位義弟立誓匡正亂世。"
+
+[[officer]]
+id = "guan_yu"
+name = "關羽"
+courtesy = "雲長"
+class = "light_cavalry"
+level = 1
+str = 98
+int = 80
+lead = 100
+equip = { weapon = "green_dragon_blade" }
+bio = "河東解縣出身的武將。長髯赤面，以青龍偃月刀威震天下，視義氣重於性命。"
+
+[[officer]]
+id = "zhang_fei"
+name = "張飛"
+courtesy = "翼德"
+class = "light_cavalry"
+level = 1
+str = 99
+int = 42
+lead = 83
+equip = { weapon = "serpent_spear" }
+bio = "涿縣的豪傑。揮舞丈八蛇矛、足以力敵萬人的猛將，但性情急躁，嗜酒如命。"
+
+[[officer]]
+id = "jian_yong"
+name = "簡雍"
+courtesy = "憲和"
+class = "archer"
+level = 4
+str = 42
+int = 74
+lead = 36
+bio = "與劉備自幼相識的同鄉好友。能言善道、不拘禮節，經常擔任使者。"
+
+# Chapter 1, Guangchuan route. Historical: joined Liu Bei as a young man while Liu Bei served
+# Gongsun Zan. Stats (design).
+[[officer]]
+id = "tian_yu"
+name = "田豫"
+courtesy = "國讓"
+class = "short_infantry"
+level = 5
+str = 63
+int = 72
+lead = 68
+bio = "幽州漁陽出身的年輕武官。劉備寄身公孫瓚時主動前來投效。年紀雖輕，卻智勇兼備、膽識過人。"
+
+# Chapter 1, Guangchuan route. Written for this remake; stats (design).
+[[officer]]
+id = "lian_biao"
+name = "廉彪"
+class = "bandit"
+level = 5
+str = 60
+int = 58
+lead = 55
+bio = "率領廣川一帶山寨的頭目。原是縣中小吏，因不堪貪官橫行而落草為寇。在盜匪之中難得通曉文墨算術，刀法也不容小覷。（為本重製版新創的人物）"
+
+# Chapter 1, Xindu route. Written for this remake; stats (design).
+[[officer]]
+id = "yue_lin"
+name = "岳麟"
+class = "martial"
+level = 5
+str = 64
+int = 48
+lead = 69
+bio = "信都城的守備隊長，精通拳腳的高手。即使遭袁紹大軍圍困，也始終沒有交出城門。沉默寡言，但一旦結下情義便絕不背棄。（為本重製版新創的人物）"
+
+[[officer]]
+id = "geng_wu"
+name = "耿武"
+courtesy = "文威"
+class = "short_infantry"
+level = 5
+str = 44
+int = 53
+lead = 32
+bio = "冀州的官員。袁紹意圖奪取冀州時，剛直不屈、反對到底。"
+
+[[officer]]
+id = "guan_chun"
+name = "關純"
+courtesy = "伯典"
+class = "archer"
+level = 5
+str = 42
+int = 61
+lead = 32
+bio = "與耿武一同守護冀州的官員。面對權勢也不改其志。"
+
+[[officer]]
+id = "zhao_yun"
+name = "趙雲"
+courtesy = "子龍"
+class = "light_cavalry"
+level = 11
+str = 98
+int = 84
+lead = 87
+bio = "常山真定出身的白馬將軍。槍術神妙，沉著忠直。在公孫瓚麾下初次與劉備相遇。"
+
+[[officer]]
+id = "sun_qian"
+name = "孫乾"
+courtesy = "公祐"
+class = "supply"
+level = 11
+str = 38
+int = 74
+lead = 34
+bio = "北海出身的文官。經陶謙舉薦而追隨劉備，多次出使立功。"
+
+# Chapter 1, Mount Tai. Historical: a leader of the Mount Tai bandits who later rose against Cao
+# Cao and sided with Liu Bei. Class and stats (design).
+[[officer]]
+id = "chang_xi"
+name = "昌豨"
+class = "beast"
+level = 12
+str = 71
+int = 46
+lead = 68
+bio = "倚仗泰山險峻地勢聚眾為寇的頭目，把凶悍的部下當成猛獸般驅使。史上日後也曾對抗曹操、與劉備聯手。"
+
+# Chapter 1, Xiaqiu. Written for this remake; stats (design).
+[[officer]]
+id = "shi_meng"
+name = "石猛"
+class = "bandit"
+level = 12
+str = 70
+int = 30
+lead = 60
+bio = "下丘山寨的頭目。號稱能摔倒黃牛的壯漢，卻不擅計算，總是被部下矇騙。外表凶惡，唯獨厭惡欺凌弱小。（為本重製版新創的人物）"
+
+# Chapter 1, Pengcheng. Written for this remake; stats (design).
+[[officer]]
+id = "xia_kun"
+name = "夏昆"
+class = "bandit"
+level = 12
+str = 56
+int = 45
+lead = 49
+bio = "藏身彭城附近沼澤的盜匪首領。只因荒年帶領飢餓的農民落草，本是勤懇老實的莊稼人。（為本重製版新創的人物）"
+
+[[officer]]
+id = "mi_fang"
+name = "糜芳"
+courtesy = "子方"
+class = "short_infantry"
+level = 13
+str = 63
+int = 25
+lead = 59
+bio = "徐州富豪糜竺之弟。與兄長一同散盡家財協助劉備。"
+
+[[officer]]
+id = "mi_zhu"
+name = "糜竺"
+courtesy = "子仲"
+class = "band"
+level = 13
+str = 40
+int = 64
+lead = 36
+bio = "徐州東海的大富豪。為人溫和、重信守義，把財產與妹妹都託付給劉備，終生相隨。"
+
+[[officer]]
+id = "guan_ping"
+name = "關平"
+class = "heavy_cavalry"
+level = 31
+str = 80
+int = 74
+lead = 78
+bio = "關羽的義子。隨侍父親左右，在多場戰役中表現活躍的年輕將領。"
+
+[[officer]]
+id = "zhou_cang"
+name = "周倉"
+courtesy = "元福"
+class = "brigand"
+level = 31
+str = 85
+int = 40
+lead = 82
+bio = "黃巾出身的無雙力士。仰慕關羽，為其捧刀，如影隨形。"
+
+[[officer]]
+id = "liu_pi"
+name = "劉辟"
+class = "brigand"
+level = 32
+str = 67
+int = 59
+lead = 65
+bio = "汝南黃巾餘黨的頭目。仰慕劉備而甘願投入其麾下。"
+
+[[officer]]
+id = "yi_ji"
+name = "伊籍"
+courtesy = "機伯"
+class = "long_infantry"
+level = 38
+str = 21
+int = 84
+lead = 72
+bio = "荊州劉表的幕僚。暗中告知加害劉備的陰謀而救其一命，日後轉而追隨。"
+
+[[officer]]
+id = "liu_feng"
+name = "劉封"
+class = "long_infantry"
+level = 32
+str = 63
+int = 57
+lead = 59
+bio = "劉備在新野收為義子的青年將領。武藝出眾，頗有氣概。"
+
+[[officer]]
+id = "xu_shu"
+name = "徐庶"
+courtesy = "元直"
+class = "sorcerer"
+level = 36
+str = 44
+int = 97
+lead = 85
+bio = "潁川出身的謀士。化名單福輔佐劉備，後因母親被迫離去，臨行舉薦臥龍。"
+
+[[officer]]
+id = "zhuge_liang"
+name = "諸葛亮"
+courtesy = "孔明"
+class = "sorcerer"
+level = 41
+str = 44
+int = 100
+lead = 94
+bio = "人稱臥龍的隆中隱士。感於劉備三顧茅廬的誠意，懷著三分天下之計出山。"
+
+[[officer]]
+id = "ma_liang"
+name = "馬良"
+courtesy = "季常"
+class = "supply"
+level = 42
+str = 45
+int = 90
+lead = 74
+bio = "襄陽馬氏五兄弟中最為傑出，人稱「白眉」的才士。協助劉備經營荊州。"
+
+[[officer]]
+id = "ma_su"
+name = "馬謖"
+courtesy = "幼常"
+class = "band"
+level = 42
+str = 65
+int = 84
+lead = 54
+bio = "馬良之弟。喜好談論兵法的才子，深受諸葛亮器重。"
+
+[[officer]]
+id = "gong_zhi"
+name = "鞏志"
+class = "catapult"
+level = 43
+str = 44
+int = 63
+lead = 40
+bio = "武陵太守的部下。勸主君投降未被採納，於是歸順劉備。"
+
+[[officer]]
+id = "wei_yan"
+name = "魏延"
+courtesy = "文長"
+class = "martial"
+level = 46
+str = 92
+int = 51
+lead = 80
+bio = "長沙的將領。武勇過人，但性情高傲，因而也招人猜疑。"
+
+[[officer]]
+id = "huang_zhong"
+name = "黃忠"
+courtesy = "漢升"
+class = "chariot"
+level = 46
+str = 95
+int = 67
+lead = 90
+bio = "長沙的老將。以不減當年的箭術與氣魄，令年輕將領望塵莫及。"
+
+[[officer]]
+id = "jiang_wan"
+name = "蔣琬"
+courtesy = "公琰"
+class = "catapult"
+level = 45
+str = 60
+int = 85
+lead = 73
+bio = "零陵出身的文官。沉著而有度量，足以託付國政。"
+
+[[officer]]
+id = "fei_yi"
+name = "費禕"
+courtesy = "文偉"
+class = "catapult"
+level = 45
+str = 23
+int = 80
+lead = 25
+bio = "江夏出身的年輕才俊。聰慧而善於應對，擅長外交。"
+
+[[officer]]
+id = "pang_tong"
+name = "龐統"
+courtesy = "士元"
+class = "sorcerer"
+level = 49
+str = 51
+int = 98
+lead = 88
+bio = "人稱鳳雛的襄陽奇才。因其貌不揚，起初備受冷落，智謀卻足以與臥龍並駕齊驅。"
+
+[[officer]]
+id = "fa_zheng"
+name = "法正"
+courtesy = "孝直"
+class = "chariot"
+level = 46
+str = 52
+int = 87
+lead = 66
+bio = "益州劉璋的臣子。對主君的懦弱感到失望，籌劃迎劉備入蜀。"
+
+[[officer]]
+id = "yan_yan"
+name = "嚴顏"
+class = "chariot"
+level = 49
+str = 86
+int = 71
+lead = 87
+bio = "鎮守巴郡的老將。被俘仍不屈服的氣節感動了張飛，日後加入劉備軍。"
+
+[[officer]]
+id = "wu_lan"
+name = "吳蘭"
+class = "guard_cavalry"
+level = 52
+str = 88
+int = 43
+lead = 85
+bio = "劉璋麾下的將領。在雒城之戰途中歸順劉備。"
+
+[[officer]]
+id = "lei_tong"
+name = "雷銅"
+class = "guard_cavalry"
+level = 52
+str = 86
+int = 43
+lead = 81
+bio = "劉璋麾下的猛將。與吳蘭一同歸順劉備。"
+
+[[officer]]
+id = "wu_yi"
+name = "吳懿"
+courtesy = "子遠"
+class = "catapult"
+level = 52
+str = 71
+int = 69
+lead = 70
+bio = "劉璋的姻親兼將領。雒城之戰後歸降劉備。"
+
+[[officer]]
+id = "li_yan"
+name = "李嚴"
+courtesy = "正方"
+class = "catapult"
+level = 51
+str = 75
+int = 74
+lead = 72
+bio = "劉璋派來的將領。與黃忠戰得不分上下，感於劉備的為人而歸順。"
+
+[[officer]]
+id = "fei_guan"
+name = "費觀"
+courtesy = "賓伯"
+class = "chariot"
+level = 51
+str = 49
+int = 45
+lead = 58
+bio = "劉璋的姻親。與李嚴一同鎮守綿竹，後歸降劉備。"
+
+[[officer]]
+id = "ma_chao"
+name = "馬超"
+courtesy = "孟起"
+class = "guard_cavalry"
+level = 56
+str = 97
+int = 44
+lead = 88
+bio = "西涼馬騰之子。人稱「錦馬超」的勇猛騎將，為向仇敵曹操復仇而輾轉流離，最後遇見劉備。"
+
+[[officer]]
+id = "ma_dai"
+name = "馬岱"
+class = "guard_cavalry"
+level = 55
+str = 84
+int = 47
+lead = 74
+bio = "馬超的堂弟。隨兄長歸順劉備，為人謹慎可靠。"
+
+[[officer]]
+id = "huang_quan"
+name = "黃權"
+courtesy = "公衡"
+class = "chariot"
+level = 54
+str = 45
+int = 84
+lead = 72
+bio = "劉璋的主簿。直到最後都反對迎劉備入蜀的忠臣，日後卻贏得劉備的信任。"
+
+[[officer]]
+id = "meng_da"
+name = "孟達"
+courtesy = "子度"
+class = "chariot"
+level = 53
+str = 73
+int = 70
+lead = 71
+bio = "法正的友人，一同促成劉備入蜀的將領。"
+
+[[officer]]
+id = "wu_ban"
+name = "吳班"
+courtesy = "元雄"
+class = "catapult"
+level = 52
+str = 65
+int = 47
+lead = 64
+bio = "吳懿的族人。原在劉璋麾下，後加入劉備軍。"
+
+[[officer]]
+id = "huo_jun"
+name = "霍峻"
+courtesy = "仲邈"
+class = "beast"
+level = 53
+str = 67
+int = 65
+lead = 62
+bio = "荊州出身的將領。能以少數兵力長期堅守城池的守城名手。"
+
+[[officer]]
+id = "chen_shi"
+name = "陳式"
+class = "martial"
+level = 52
+str = 67
+int = 28
+lead = 60
+bio = "劉備軍的將領。勇猛有餘而智謀不足，偶爾會中敵人的計策。"
+
+[[officer]]
+id = "shamoke"
+name = "沙摩柯"
+class = "tribe"
+level = 53
+str = 91
+int = 18
+lead = 74
+bio = "武陵五溪蠻的首領。揮舞鐵蒺藜骨朵的怪力將領，與劉備結盟。"
+
+[[officer]]
+id = "wang_ping"
+name = "王平"
+courtesy = "子均"
+class = "chariot"
+level = 59
+str = 72
+int = 67
+lead = 72
+bio = "巴西出身的將領。雖不識字，卻深諳兵法之理，由曹操軍轉投劉備軍。"
+
+[[officer]]
+id = "liao_hua"
+name = "廖化"
+courtesy = "元儉"
+class = "chariot"
+level = 52
+str = 78
+int = 60
+lead = 41
+bio = "黃巾出身、後來追隨關羽的將領。長年為蜀漢征戰。"
+
+[[officer]]
+id = "wang_fu"
+name = "王甫"
+courtesy = "國山"
+class = "chariot"
+level = 52
+str = 52
+int = 73
+lead = 74
+bio = "關羽的幕僚。憂心荊州防務，屢次進獻忠言。"
+
+[[officer]]
+id = "zhao_lei"
+name = "趙累"
+class = "catapult"
+level = 52
+str = 60
+int = 70
+lead = 51
+bio = "關羽麾下的都督。在荊州與關羽共赴命運。"
+
+[[officer]]
+id = "liu_shan"
+name = "劉禪"
+courtesy = "公嗣"
+class = "chariot"
+level = 59
+str = 22
+int = 20
+lead = 18
+bio = "劉備的長子。幼年時在長坂坡由趙雲抱在懷中救出，保住性命。"
+
+[[officer]]
+id = "guan_xing"
+name = "關興"
+courtesy = "安國"
+class = "guard_cavalry"
+level = 56
+str = 88
+int = 70
+lead = 85
+bio = "關羽的次子。武藝酷似父親，與張苞一同帶領年輕世代。"
+
+[[officer]]
+id = "zhang_bao"
+name = "張苞"
+class = "guard_cavalry"
+level = 56
+str = 92
+int = 37
+lead = 83
+bio = "張飛的長子。勇力與父親如出一轍，與關興結為義兄弟。"
+
+[[officer]]
+id = "xu_sheng"
+name = "徐盛"
+courtesy = "文嚮"
+class = "chariot"
+level = 53
+str = 72
+int = 70
+lead = 59
+bio = "東吳的將領。一肩扛起江東防務的名將，以盟軍身分並肩作戰。"
+
+[[officer]]
+id = "ding_feng"
+name = "丁奉"
+courtesy = "承淵"
+class = "chariot"
+level = 52
+str = 75
+int = 65
+lead = 70
+bio = "東吳的將領。矯捷而膽大，任何戰場都絕不後退。"
+
+[[officer]]
+id = "ling_tong"
+name = "凌統"
+courtesy = "公績"
+class = "guard_cavalry"
+level = 54
+str = 81
+int = 65
+lead = 71
+bio = "東吳的將領。與殺父仇人甘寧勢不兩立，後在戰場上蒙其相救而和解。"
+
+[[officer]]
+id = "gan_ning"
+name = "甘寧"
+courtesy = "興霸"
+class = "beast"
+level = 54
+str = 91
+int = 54
+lead = 84
+bio = "昔日繫著鈴鐺縱橫江上的俠客，後為東吳猛將。率百騎夜襲敵營的膽識名聞天下。"
+
+[[officer]]
+id = "jiang_wei"
+name = "姜維"
+courtesy = "伯約"
+class = "guard_cavalry"
+level = 71
+str = 90
+int = 94
+lead = 80
+bio = "天水出身的年輕將領。智勇雙全，深受諸葛亮賞識。"
+
+# Fought as an enemy through most of the campaign; joins late in the final chapter.
+[[officer]]
+id = "zhang_liao"
+name = "張遼"
+courtesy = "文遠"
+class = "short_infantry"
+level = 3
+str = 90
+int = 80
+lead = 87
+bio = "雁門馬邑出身的將領。雖在呂布麾下，卻是明白義理之人，與關羽惺惺相惜。"
+
+# ===================================================================================================
+# Coalition lords and allies (prologue, chapter 1)
+# ===================================================================================================
+
+# int (design)
+[[officer]]
+id = "tao_qian"
+name = "陶謙"
+courtesy = "恭祖"
+class = "short_infantry"
+level = 6
+str = 52
+int = 62
+lead = 40
+bio = "徐州牧。溫厚的長者，參與反董卓聯軍，日後將徐州託付給劉備。"
+
+# The stat table lists him twice (66-67 and 70-71); we read them as str 70 / lead 66. int (design)
+[[officer]]
+id = "gongsun_zan"
+name = "公孫瓚"
+courtesy = "伯珪"
+class = "light_cavalry"
+level = 6
+str = 70
+int = 55
+lead = 66
+bio = "北平太守。統率白馬騎兵的北方豪傑，與劉備同門受業。"
+
+# First fought at Xiaopei (chapter 1) as heavy cavalry. int (design)
+[[officer]]
+id = "cao_cao"
+name = "曹操"
+courtesy = "孟德"
+class = "heavy_cavalry"
+level = 23
+str = 75
+int = 92
+lead = 98
+bio = "沛國譙縣出身的英傑。發出討伐董卓的檄文，號召天下諸侯。世人評為亂世之奸雄。"
+
+# int (design)
+[[officer]]
+id = "yuan_shao"
+name = "袁紹"
+courtesy = "本初"
+class = "short_infantry"
+level = 13
+str = 57
+int = 68
+lead = 70
+bio = "四世三公名門之主。被推舉為反董卓聯軍的盟主，卻優柔寡斷。"
+
+# int (design)
+[[officer]]
+id = "yuan_shu"
+name = "袁術"
+courtesy = "公路"
+class = "long_infantry"
+level = 20
+str = 79
+int = 58
+lead = 70
+bio = "袁紹之弟。負責聯軍糧草，卻倚仗家世傲慢行事，招來眾人怨恨。"
+
+# Allied at Julu (chapter 1). Historical; stats (design).
+[[officer]]
+id = "tian_kai"
+name = "田楷"
+class = "short_infantry"
+level = 6
+str = 58
+int = 52
+lead = 62
+bio = "公孫瓚任命的青州刺史。與袁紹對峙，轉戰青州與冀州一帶，也曾讓劉備在麾下並肩作戰。"
+
+# Allied at Julu and Jieqiao (chapter 1). Historical; stats (design).
+[[officer]]
+id = "shan_jing"
+name = "單經"
+class = "archer"
+level = 6
+str = 55
+int = 48
+lead = 57
+bio = "公孫瓚麾下的將領。與袁紹交戰時屯兵平原一帶，和劉備並肩作戰。"
+
+# All stats (design); first appears at Qinghe.
+[[officer]]
+id = "yan_gang"
+name = "嚴綱"
+class = "light_cavalry"
+level = 9
+str = 62
+int = 38
+lead = 55
+bio = "公孫瓚麾下的將領。率領白馬騎兵迎戰袁紹軍。"
+
+# int (design)
+[[officer]]
+id = "kong_rong"
+name = "孔融"
+courtesy = "文舉"
+class = "short_infantry"
+level = 12
+str = 57
+int = 80
+lead = 66
+bio = "孔子二十世孫，北海太守。以學識文章聞名，禮賢下士。"
+
+# All stats (design)
+[[officer]]
+id = "taishi_ci"
+name = "太史慈"
+courtesy = "子義"
+class = "light_cavalry"
+level = 13
+str = 93
+int = 66
+lead = 80
+bio = "東萊黃縣出身的神射手。為了報恩而單騎突圍，向劉備求援。"
+
+# Allied at Beihai (chapter 1). From the novel (chapter 11); stats (design).
+[[officer]]
+id = "zong_bao"
+name = "宗寶"
+class = "short_infantry"
+level = 3
+str = 48
+int = 25
+lead = 40
+bio = "北海太守孔融的部將。黃巾餘黨圍城時，一馬當先殺出城門。"
+
+# ===================================================================================================
+# Dong Zhuo's army (prologue)
+# ===================================================================================================
+
+# int (design)
+[[officer]]
+id = "hua_xiong"
+name = "華雄"
+class = "light_cavalry"
+level = 5
+str = 90
+int = 40
+lead = 88
+bio = "董卓軍的猛將。身形魁梧、氣勢如虎，鎮守汜水關，接連斬殺聯軍將領。"
+
+# All stats (design)
+[[officer]]
+id = "hu_zhen"
+name = "胡軫"
+courtesy = "文才"
+class = "short_infantry"
+level = 2
+str = 64
+int = 34
+lead = 55
+bio = "董卓麾下的將領。與華雄一同防守汜水關。"
+
+# All stats (design)
+[[officer]]
+id = "zhao_cen"
+name = "趙岑"
+class = "short_infantry"
+level = 2
+str = 58
+int = 36
+lead = 60
+bio = "董卓麾下的將領。鎮守汜水關的營寨。"
+
+# int (design)
+[[officer]]
+id = "li_su"
+name = "李肅"
+class = "archer"
+level = 2
+str = 54
+int = 66
+lead = 50
+bio = "呂布的同鄉。以赤兔馬與黃金說動呂布投靠董卓的能言之士。"
+
+# int (design). Carries a famous halberd and horse in the original but fights without them at first.
+[[officer]]
+id = "lu_bu"
+name = "呂布"
+courtesy = "奉先"
+class = "light_cavalry"
+level = 6
+str = 100
+int = 26
+lead = 80
+bio = "五原九原出身。擁有方天畫戟與赤兔馬、天下無雙的猛將，卻重利輕義，屢易其主。"
+
+# All stats (design)
+[[officer]]
+id = "hou_cheng"
+name = "侯成"
+class = "light_cavalry"
+level = 3
+str = 70
+int = 38
+lead = 60
+bio = "呂布麾下的將領。率領騎兵鎮守虎牢關前。"
+
+# int (design)
+[[officer]]
+id = "song_xian"
+name = "宋憲"
+class = "archer"
+level = 3
+str = 59
+int = 42
+lead = 50
+bio = "呂布麾下的將領。率領弓兵的呂布軍老將。"
+
+# int (design)
+[[officer]]
+id = "wei_xu"
+name = "魏續"
+class = "archer"
+level = 2
+str = 72
+int = 38
+lead = 68
+bio = "呂布的姻親兼部將。指揮呂布軍的弓兵。"
+
+# ===================================================================================================
+# Yuan Shao's army (chapter 1)
+# ===================================================================================================
+
+# int (design)
+[[officer]]
+id = "chunyu_qiong"
+name = "淳于瓊"
+courtesy = "仲簡"
+class = "light_cavalry"
+level = 8
+str = 73
+int = 42
+lead = 68
+bio = "袁紹麾下的將領。昔日西園八校尉之一，與曹操也是舊識。"
+
+# int (design)
+[[officer]]
+id = "feng_ji"
+name = "逢紀"
+courtesy = "元圖"
+class = "short_infantry"
+level = 9
+str = 54
+int = 72
+lead = 66
+bio = "袁紹的謀士。獻上奪取冀州之計，足智多謀。"
+
+# int (design)
+[[officer]]
+id = "zhang_he"
+name = "張郃"
+courtesy = "儁乂"
+class = "light_cavalry"
+level = 10
+str = 90
+int = 69
+lead = 88
+bio = "河間出身的袁紹軍將領。善於掌握戰局變化，隨機應變。"
+
+# int (design)
+[[officer]]
+id = "yan_liang"
+name = "顏良"
+class = "light_cavalry"
+level = 10
+str = 87
+int = 42
+lead = 84
+bio = "袁紹麾下的河北名將。與文醜並稱袁紹軍的雙璧。"
+
+# str and int (design)
+[[officer]]
+id = "gao_lan"
+name = "高覽"
+class = "archer"
+level = 10
+str = 76
+int = 45
+lead = 70
+bio = "袁紹麾下的將領。與張郃同為袁紹軍的支柱。"
+
+# All stats (design)
+[[officer]]
+id = "shen_pei"
+name = "審配"
+courtesy = "正南"
+class = "short_infantry"
+level = 9
+str = 60
+int = 75
+lead = 78
+bio = "袁紹的謀士。剛直忠誠，但性情固執。"
+
+# int (design)
+[[officer]]
+id = "qu_yi"
+name = "麴義"
+class = "light_cavalry"
+level = 9
+str = 70
+int = 40
+lead = 65
+bio = "袁紹麾下的將領。率領精銳弩兵、身經百戰的武將。"
+
+# int (design)
+[[officer]]
+id = "wen_chou"
+name = "文醜"
+class = "light_cavalry"
+level = 13
+str = 91
+int = 30
+lead = 86
+bio = "袁紹麾下的河北名將。與顏良同以袁紹軍最強的武勇自豪。"
+
+# All stats (design)
+[[officer]]
+id = "guo_tu"
+name = "郭圖"
+courtesy = "公則"
+class = "short_infantry"
+level = 10
+str = 48
+int = 72
+lead = 55
+bio = "袁紹的謀士。能言善道，但總把自己的功勞擺在前面。"
+
+# All stats (design)
+[[officer]]
+id = "chen_zhen"
+name = "陳震"
+courtesy = "孝起"
+class = "short_infantry"
+level = 10
+str = 50
+int = 70
+lead = 58
+bio = "南陽出身的士人。在袁紹陣營中領兵。"
+
+# int (design)
+[[officer]]
+id = "tian_feng"
+name = "田豐"
+courtesy = "元皓"
+class = "archer"
+level = 10
+str = 45
+int = 90
+lead = 88
+bio = "袁紹的謀士。見識卓越，卻因直言不諱而招來主君嫌惡。"
+
+# All stats (design)
+[[officer]]
+id = "ju_shou"
+name = "沮授"
+class = "archer"
+level = 10
+str = 40
+int = 88
+lead = 80
+bio = "袁紹的監軍。屢次獻上深謀遠慮之策，卻不被採納。"
+
+# All stats (design)
+[[officer]]
+id = "jiao_chu"
+name = "焦觸"
+class = "archer"
+level = 10
+str = 65
+int = 38
+lead = 58
+bio = "袁紹麾下的將領。與張南一同投入北方戰事。"
+
+# All stats (design)
+[[officer]]
+id = "zhang_nan"
+name = "張南"
+class = "archer"
+level = 10
+str = 64
+int = 36
+lead = 55
+bio = "袁紹麾下的將領。與焦觸共同行動。"
+
+# All stats (design)
+[[officer]]
+id = "chen_lin"
+name = "陳琳"
+courtesy = "孔璋"
+class = "supply"
+level = 11
+str = 30
+int = 82
+lead = 45
+bio = "袁紹的書記。憑一支筆寫下怒斥敵將的檄文，文名遠播。"
+
+# All stats (design)
+[[officer]]
+id = "xu_you"
+name = "許攸"
+courtesy = "子遠"
+class = "band"
+level = 10
+str = 32
+int = 84
+lead = 40
+bio = "袁紹的謀士，也是曹操的舊友。頗有才能，卻貪得無厭。"
+
+# ===================================================================================================
+# Beihai (chapter 1)
+# ===================================================================================================
+
+# int (design)
+[[officer]]
+id = "guan_hai"
+name = "管亥"
+class = "bandit"
+level = 10
+str = 68
+int = 30
+lead = 52
+bio = "黃巾餘黨的頭目。率眾包圍北海城。"
+
+# ===================================================================================================
+# Cao Cao's army (chapter 1)
+# ===================================================================================================
+
+# int (design)
+[[officer]]
+id = "yu_jin"
+name = "于禁"
+courtesy = "文則"
+class = "short_infantry"
+level = 14
+str = 60
+int = 65
+lead = 62
+bio = "曹操麾下的將領。治軍嚴明，深得曹操信任。"
+
+# int (design)
+[[officer]]
+id = "li_dian"
+name = "李典"
+courtesy = "曼成"
+class = "short_infantry"
+level = 15
+str = 72
+int = 70
+lead = 73
+bio = "曹操麾下的將領。喜好學問、行事謹慎的儒將。"
+
+# int (design)
+[[officer]]
+id = "cao_hong"
+name = "曹洪"
+courtesy = "子廉"
+class = "short_infantry"
+level = 15
+str = 74
+int = 45
+lead = 74
+bio = "曹操的堂弟。在滎陽讓出自己的坐騎，救了曹操一命的忠直之將。"
+
+# All stats (design)
+[[officer]]
+id = "yue_jin"
+name = "樂進"
+courtesy = "文謙"
+class = "light_cavalry"
+level = 15
+str = 80
+int = 50
+lead = 70
+bio = "曹操麾下的將領。身材雖矮小卻膽量過人，總是身先士卒。"
+
+# int (design)
+[[officer]]
+id = "xiahou_yuan"
+name = "夏侯淵"
+courtesy = "妙才"
+class = "light_cavalry"
+level = 15
+str = 90
+int = 55
+lead = 86
+bio = "曹操的族人。擅長迅雷不及掩耳的奇襲，也是箭術高手的名將。"
+
+# All stats (design)
+[[officer]]
+id = "guo_jia"
+name = "郭嘉"
+courtesy = "奉孝"
+class = "archer"
+level = 14
+str = 30
+int = 97
+lead = 70
+bio = "潁川出身的天才謀士。最能洞悉曹操心意的參謀。"
+
+# int (design)
+[[officer]]
+id = "xiahou_dun"
+name = "夏侯惇"
+courtesy = "元讓"
+class = "light_cavalry"
+level = 18
+str = 95
+int = 58
+lead = 87
+bio = "曹操的族人，也是他最信賴的將領。剛直而勇猛。"
+
+# int (design)
+[[officer]]
+id = "xun_yu"
+name = "荀彧"
+courtesy = "文若"
+class = "band"
+level = 18
+str = 35
+int = 95
+lead = 62
+bio = "潁川出身的名士。曹操稱他「吾之子房」的首席參謀。"
+
+# int (design)
+[[officer]]
+id = "cao_ren"
+name = "曹仁"
+courtesy = "子孝"
+class = "short_infantry"
+level = 15
+str = 80
+int = 62
+lead = 79
+bio = "曹操的堂弟。擅長守備，是曹操軍的棟樑。"
+
+# Level (design, the console level scaled to the PC) and int (design)
+[[officer]]
+id = "xu_chu"
+name = "許褚"
+courtesy = "仲康"
+class = "heavy_cavalry"
+level = 21
+str = 97
+int = 36
+lead = 94
+bio = "譙國出身的怪力壯士。寸步不離曹操身邊的護衛大將。"
+
+# Level and all stats (design)
+[[officer]]
+id = "cheng_yu"
+name = "程昱"
+courtesy = "仲德"
+class = "crossbow"
+level = 21
+str = 50
+int = 88
+lead = 70
+bio = "曹操的謀士。以冷靜的計謀多次救曹操脫險。"
+
+# Level and all stats (design)
+[[officer]]
+id = "xun_you"
+name = "荀攸"
+courtesy = "公達"
+class = "band"
+level = 21
+str = 38
+int = 92
+lead = 65
+bio = "荀彧之姪。擔任曹操的軍師，屢獻奇策。"
+
+# Level (PC) and stats (design)
+[[officer]]
+id = "che_zhou"
+name = "車冑"
+class = "long_infantry"
+level = 21
+str = 62
+int = 45
+lead = 60
+bio = "曹操委以徐州的將領。奉密令除掉劉備。"
+
+# ===================================================================================================
+# Yuan Shu's and Lü Bu's armies (chapter 1)
+# ===================================================================================================
+
+# Historical: commander of the Danyang troops at Xiapi who opened the gates to Lü Bu. Stats (design).
+[[officer]]
+id = "xu_dan"
+name = "許耽"
+class = "short_infantry"
+level = 13
+str = 60
+int = 40
+lead = 58
+bio = "駐留徐州的丹陽兵將領。暗中與呂布勾結，從背後襲擊劉備。"
+
+# Level (design, PC scale) and int (design)
+[[officer]]
+id = "ji_ling"
+name = "紀靈"
+class = "heavy_cavalry"
+level = 16
+str = 70
+int = 40
+lead = 70
+bio = "袁術麾下的大將。揮舞三尖刀，是袁術軍的頭號將領。"
+
+# Level and all stats (design)
+[[officer]]
+id = "yue_jiu"
+name = "樂就"
+class = "long_infantry"
+level = 15
+str = 60
+int = 45
+lead = 62
+bio = "袁術麾下的將領。協助紀靈守住戰線。"
+
+# Level and all stats (design)
+[[officer]]
+id = "chen_ji"
+name = "陳紀"
+class = "short_infantry"
+level = 14
+str = 55
+int = 50
+lead = 58
+bio = "袁術麾下的將領。帶頭擁護袁術稱帝。"
+
+# Level (design) and int (design)
+[[officer]]
+id = "chen_gong"
+name = "陳宮"
+courtesy = "公臺"
+class = "crossbow"
+level = 17
+str = 54
+int = 92
+lead = 85
+bio = "東郡出身的謀士。曾追隨曹操，因其殘忍而離去，成為呂布的參謀。"
+
+# Level and all stats (design)
+[[officer]]
+id = "gao_shun"
+name = "高順"
+class = "beast"
+level = 18
+str = 85
+int = 50
+lead = 80
+bio = "呂布麾下的將領。清廉寡言，所率精兵攻無不破。"
+
+# Level and all stats (design)
+[[officer]]
+id = "xu_si"
+name = "許汜"
+class = "martial"
+level = 18
+str = 60
+int = 70
+lead = 50
+bio = "呂布麾下的謀士。留在呂布身邊，期盼在亂世揚名。"
+
+# Level and all stats (design)
+[[officer]]
+id = "wang_kai"
+name = "王楷"
+class = "supply"
+level = 17
+str = 40
+int = 70
+lead = 45
+bio = "呂布麾下的謀士。與許汜一同出使，向袁術求援。"
+
+# Level and all stats (design)
+[[officer]]
+id = "yuan_yin"
+name = "袁胤"
+class = "crossbow"
+level = 17
+str = 45
+int = 55
+lead = 50
+bio = "袁術的族人，陪伴袁術走完最後一程。"
+
+# Level and all stats (design)
+[[officer]]
+id = "li_feng"
+name = "李豐"
+class = "crossbow"
+level = 17
+str = 50
+int = 40
+lead = 50
+bio = "袁術麾下的將領。負責壽春的防務。"

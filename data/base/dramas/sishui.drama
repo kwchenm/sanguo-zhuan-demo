@@ -1,0 +1,77 @@
+# 汜水關之戰：開場、戰前、戰中與戰後的劇本（語法見 docs/MODDING.md）。
+#
+# 改寫自公版小說《三國演義》第五回。說話者用武將 id（見 officers.toml）。
+# 每一句的語音列在 voice/manifest.toml；改了台詞就重跑 tools/voice/generate_voice.py，
+# 沒有對應語音的句子會靜靜略過。
+
+== test_opening
+@bg duel_sishui
+@bgm title
+@title 汜水關之戰
+@narr 初平元年，董卓專權，挾持天子，禍亂朝綱。天下諸侯歃血為盟，共討國賊。
+@narr 然而董卓麾下的猛將華雄鎮守汜水關，聯軍先鋒屢戰屢敗，士氣大挫。
+@narr 就在此時，劉備與關羽、張飛三兄弟，正準備率兵出陣。
+@label ask
+@choice
+  - 聽取操作說明 -> help
+  - 向汜水關出陣 -> go
+@label help
+@narr 以 Z、Enter、Space 確定，X、Esc 取消或開啟選單，方向鍵移動游標；全程也都能用滑鼠操作。
+@narr 對話途中同樣可以按 F5 快速存檔、F9 快速讀檔。
+@goto ask
+@label go
+@gold +500
+
+== sishui_intro
+@narr 汜水關。汜水橫貫狹谷，對岸的關門之前，華雄大軍早已嚴陣以待。
+@show hua_xiong right
+hua_xiong: 又來了嗎，聯軍的鼠輩！這回又是哪個不要命的，趕來獻上首級？
+@show liu_bei left
+liu_bei: 那就是華雄嗎？果然氣勢驚人。
+@hide left
+@show guan_yu left
+guan_yu: 大哥，只要替我打開通往華雄的路即可。那廝的首級，就由關某來取。
+@hide left
+@show zhang_fei left
+zhang_fei: 哼！二哥要是搶走了華雄，俺就把那群小嘍囉打個痛快！
+@hide all
+@narr 【擊敗華雄即可獲勝。劉備撤退則敗北。】
+@narr 【讓關羽移動到華雄上下左右的相鄰格，就會觸發單挑並結束戰鬥。
+    部隊停在軍糧庫與寶物庫即可取得物品，不妨在那之前先收入囊中。】
+
+== sishui_hu_zhen_falls
+@show hua_xiong right
+hua_xiong: 胡軫這廢物，居然敗給這種雜兵！真是沒用的東西！
+    好，誰敢靠近關門，就由我華雄親手劈了他！
+@hide all
+
+== sishui_duel
+@duel guan_yu hua_xiong duel_sishui
+guan_yu: 華雄！聯軍關羽在此，特來取你項上人頭！
+hua_xiong: 關羽？聽都沒聽過！哪裡來的無名小卒，也敢在此叫陣！
+guan_yu: 你很快就會知道了……在你人頭落地之前。
+@duel_act left charge
+@duel_act right charge
+@duel_act right strike 4
+@duel_act left strike 6
+@narr 青龍偃月刀寒光一閃，兩匹戰馬交錯而過。
+@duel_act left strike 10
+@sfx hit_heavy
+@wait 400
+hua_xiong: 這、這怎麼可能……
+@duel_act right fall
+@sfx retreat
+@narr 僅僅一個回合，華雄便翻身墜馬。
+guan_yu: 董卓的走狗聽著！華雄首級，已被我關雲長取下！
+@duel_end
+
+== sishui_outro
+@narr 失去主將的董卓軍棄守汜水關，朝虎牢關方向潰逃。
+@show liu_bei left
+@show guan_yu right
+liu_bei: 華雄已經倒下。諸位辛苦了。
+guan_yu: 大哥，關前的敵兵正四散奔逃。我們回陳留稟報捷音吧。
+@hide right
+@show zhang_fei right
+zhang_fei: 哈哈！這下聯軍那幫傢伙，再也不敢小看咱們兄弟了！
+@hide all

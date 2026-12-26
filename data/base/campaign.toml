@@ -1,0 +1,37 @@
+# 試玩版：開場 → 出陣準備 → 汜水關之戰 → 感謝遊玩 → 結束。
+
+title = "劉備傳"
+start = "test_opening"
+starting_officers = ["liu_bei", "guan_yu", "zhang_fei"]
+starting_gold = 0
+
+[[node]]
+type = "drama"
+id = "test_opening"
+scene = "test_opening"
+next = "camp_sishui"
+
+[[node]]
+type = "camp"
+id = "camp_sishui"
+title = "汜水關 — 出陣準備"
+shop = ["scroll_scorch", "wine", "bean"]
+battle = "p1_sishui"
+next = "battle_sishui"
+
+[[node]]
+type = "battle"
+id = "battle_sishui"
+battle = "p1_sishui"
+next = "demo_thanks"
+
+[[node]]
+type = "drama"
+id = "demo_thanks"
+scene = "demo_thanks"
+next = "test_end"
+
+[[node]]
+type = "ending"
+id = "test_end"
+title = "試玩版 完"

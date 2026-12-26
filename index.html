@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- 2026-12-27 試玩網頁版修改：標題、說明，以及下方的操作與授權列。 -->
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>復刻版三國傳 試玩版</title>
+  <meta name="description" content="非官方同人試玩版，可直接在瀏覽器遊玩第一關「汜水關之戰」。">
+  <!-- Inline icon (a banner on a blue field) so the site needs no separate favicon file. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231c2f78'/%3E%3Crect x='1.5' y='1.5' width='13' height='13' fill='none' stroke='%23e8d9a8'/%3E%3Crect x='5' y='3' width='1' height='10' fill='%23e8d9a8'/%3E%3Crect x='6' y='4' width='6' height='5' fill='%23c8402f'/%3E%3C/svg%3E">
+  <style>
+    :root { --bg: #0b0d14; --ink: #e8d9a8; --muted: #9a8f70; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: var(--bg); }
+    canvas {
+      display: block; position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 32px);
+      outline: none; image-rendering: pixelated; touch-action: none; z-index: 0;
+    }
+    #loading {
+      position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px; background: var(--bg);
+      color: var(--ink); font-family: "Galmuri11", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      text-align: center; padding: 0 16px;
+    }
+    #loading h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
+    #loading p { margin: 0; color: var(--muted); font-size: 14px; }
+    #loading .bar { width: min(320px, 80vw); height: 6px; border: 1px solid var(--muted); }
+    #loading .bar i { display: block; height: 100%; width: 30%; background: var(--ink); animation: slide 1.2s ease-in-out infinite alternate; }
+    @keyframes slide { from { margin-left: 0; } to { margin-left: 70%; } }
+    noscript { color: var(--ink); }
+    #bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 32px; z-index: 3; box-sizing: border-box;
+      display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 12px;
+      background: #11141f; color: var(--muted); font: 13px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      white-space: nowrap; overflow-x: auto;
+    }
+    #bar a { color: var(--ink); }
+    @media (max-width: 700px) { #bar { justify-content: flex-start; } }
+    #crash {
+      position: absolute; inset: 0; z-index: 2; overflow: auto; box-sizing: border-box;
+      padding: 24px 16px; background: rgba(11, 13, 20, 0.92); color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+    #crash h1 { margin: 0 0 8px; font-size: 20px; }
+    #crash p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    #crash pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas" tabindex="1"></canvas>
+  <div id="loading">
+    <h1>復刻版三國傳</h1>
+    <div class="bar"><i></i></div>
+    <p>載入中… / Loading…</p>
+    <noscript>這個遊戲需要 JavaScript 與 WebAssembly。</noscript>
+  </div>
+  <footer id="bar">
+    <span>非官方同人試玩版，與光榮特庫摩無關</span>
+    <a href="legal.html#play" target="_blank" rel="noopener">操作說明</a>
+    <a href="legal.html" target="_blank" rel="noopener">授權聲明</a>
+    <a href="eiketsuden-engine-source.zip" download>引擎原始碼</a>
+  </footer>
+  <script src="mq_js_bundle.js"></script>
+  <script src="hero_web.js"></script>
+  <script>load("eiketsuden.wasm");</script>
+</body>
+</html>

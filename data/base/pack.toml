@@ -1,0 +1,118 @@
+# 英傑傳 Reloaded 繁體中文高清版（台灣用語）
+#
+# 疊在 ../base 上的分層資料包：這裡沒有的檔案（音樂、音效、圖示以外的圖…）都沿用 base。
+# 格式說明：docs/MODDING.md（資料）、docs/ASSETS.md（圖片與音效）、README_ZH_TW.md（本版說明）。
+
+id = "zh_tw_demo"
+name = "復刻版三國傳 試玩版（第一關）"
+version = "0.1.0"
+authors = ["Eiketsuden Reloaded contributors"]
+license = "CC-BY-SA-4.0（文字）；圖片、字型與語音見 credits.txt"
+description = "非官方同人試玩版，只收錄第一關「汜水關之戰」。"
+
+
+
+officers = "officers.toml"
+campaign = "campaign.toml"
+battles = ["battles/p1_sishui.toml"]
+dramas = ["dramas/sishui.drama", "dramas/demo.drama"]
+
+[rules]
+game = "rules/game.toml"
+terrain = "rules/terrain.toml"
+classes = "rules/classes.toml"
+strategies = "rules/strategies.toml"
+items = "rules/items.toml"
+[presentation]
+canvas = [1280, 720]
+# 介面以 640×360 排版、2 倍細緻度繪製；圖片尺寸（tile_size、frame）仍以 1280×720 的像素計。
+ui_scale = 2
+layout = "hd"
+language = "zh-TW"
+
+[presentation.fonts]
+main = "fonts/EikSerifTC.ttf"
+small = "fonts/EikSansTC.ttf"
+
+[presentation.title]
+name = "復刻版三國傳"
+subtitle = "試玩版 · 第一關　汜水關之戰"
+
+# 出陣準備的城鎮。座標是 gfx/bg/town_garrison.png 的像素；path 從 start 走到店門口，
+# 共用的路口寫一樣的座標，主角就會從那裡轉彎。
+[presentation.towns.default]
+image = "bg/town_garrison"
+start = [655, 515]
+
+[[presentation.towns.default.spots]]
+command = "sortie"
+name = "城門"
+sign = [1182, 182]
+area = [1040, 0, 330, 345]
+path = [[880, 420], [1000, 345], [1062, 340]]
+
+[[presentation.towns.default.spots]]
+command = "tools"
+name = "倉庫"
+sign = [1082, 372]
+area = [850, 350, 510, 260]
+path = [[790, 545], [905, 615], [1020, 625], [1095, 582]]
+
+[[presentation.towns.default.spots]]
+command = "deploy"
+name = "兵營"
+sign = [1262, 640]
+area = [1000, 570, 452, 282]
+path = [[790, 545], [905, 615], [1000, 645], [1062, 676]]
+
+[[presentation.towns.default.spots]]
+command = "shop"
+name = "市集"
+sign = [165, 335]
+area = [0, 270, 385, 255]
+path = [[600, 480], [500, 415], [430, 440], [322, 470]]
+
+[[presentation.towns.default.spots]]
+command = "equip"
+name = "鐵匠鋪"
+sign = [205, 640]
+area = [75, 525, 460, 327]
+path = [[590, 565], [505, 605], [468, 662]]
+
+[[presentation.towns.default.spots]]
+command = "briefing"
+name = "官府"
+sign = [640, 105]
+area = [285, 15, 620, 425]
+path = [[790, 470], [850, 380], [812, 342], [742, 322]]
+
+# 守城門的士兵、練兵的弓手，以及來往的百姓。
+[[presentation.towns.default.people]]
+unit = "long_infantry"
+side = "player"
+path = [[1098, 300]]
+
+[[presentation.towns.default.people]]
+unit = "long_infantry"
+side = "player"
+path = [[1186, 330]]
+
+[[presentation.towns.default.people]]
+unit = "archer"
+side = "player"
+path = [[1290, 768]]
+
+[[presentation.towns.default.people]]
+unit = "civilian"
+side = "ally"
+path = [[250, 478]]
+
+[[presentation.towns.default.people]]
+unit = "civilian"
+side = "ally"
+path = [[300, 215], [400, 140], [462, 104]]
+
+[[presentation.towns.default.people]]
+unit = "civilian"
+side = "ally"
+path = [[600, 830], [690, 775], [790, 725], [880, 650]]

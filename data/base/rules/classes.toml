@@ -1,0 +1,488 @@
+# 繁體中文版（台灣用語）：只有名稱與說明是中文，數值與 data/base 的同名檔案完全相同。
+# The numbers must stay identical to data/base (checked by tools/zh_tw/check_pack.py).
+#
+# Unit classes of the base pack (`ClassDef` in crates/hero-core/src/data.rs), after the PC original.
+#
+# move / atk / def / hp / hp_growth are the PC values: `atk` and `def` are the class terms of the ATK/DEF
+# formula (docs/RULES.md §2), `hp` is the troop count at level 1 and `hp_growth` the gain per level.
+# generic = [str, int, lead] of unnamed units of the class (PC values).
+# Strategy learn levels are the PC values of the community guides; a promoted class keeps the list of its
+# predecessors, so a whole line shares one list on its tier-1 class. Levels marked (design) are not
+# documented anywhere and were chosen by us.
+# Promotion (PC): tier 1 -> 2 at level 15 and tier 2 -> 3 at level 30, each needing its class-up item.
+#
+# Counters (PC): only the bandit line and martial artists can counter, and only melee attacks from
+# cavalry, bandits, martial artists, beast tamers and tribesmen provoke them. Sources disagree about the
+# tier-1 bandit (namu's footnote lists only brigands, outlaws and martial artists; the main namu article
+# and the Daum guide credit the whole bandit line). We follow the majority: bandits can counter too.
+#
+# The sprite key of every class is its id (docs/ASSETS.md).
+
+# ---------------------------------------------------------------------------------------------------
+# Infantry line (보병계)
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "short_infantry"
+name = "短兵"
+family = "infantry"
+tier = 1
+move = 4
+move_type = "foot"
+# PC: the short-weapon infantry cannot strike diagonally (console versions can).
+range = "adjacent4"
+atk = 8
+def = 8
+hp = 500
+hp_growth = 50
+generic = [40, 30, 50]
+strategies = [
+  { level = 6, id = "scorch" },
+  { level = 12, id = "false_report" },
+  { level = 18, id = "fire_dragon" },
+  { level = 24, id = "encourage" },
+  { level = 28, id = "aid" },
+]
+promote = { to = "long_infantry", level = 15, item = "long_spear" }
+sprite = "short_infantry"
+desc = "手持刀盾的步兵。剋制弓兵，畏懼騎兵。無法攻擊斜角的敵人。"
+
+[[class]]
+id = "long_infantry"
+name = "長兵"
+family = "infantry"
+tier = 2
+move = 4
+move_type = "foot"
+range = "adjacent8"
+atk = 12
+def = 12
+hp = 500
+hp_growth = 50
+generic = [40, 30, 50]
+promote = { to = "chariot", level = 30, item = "war_cart" }
+sprite = "long_infantry"
+desc = "手持長槍的步兵，可以攻擊周圍八格的敵人。"
+
+[[class]]
+id = "chariot"
+name = "戰車"
+family = "infantry"
+tier = 3
+move = 5
+move_type = "foot"
+range = "adjacent8"
+atk = 12
+def = 16
+hp = 500
+hp_growth = 50
+generic = [40, 30, 50]
+sprite = "chariot"
+desc = "由戰馬拖曳的戰車部隊，步兵系的最高兵種，防禦極為堅實。"
+
+# ---------------------------------------------------------------------------------------------------
+# Cavalry line (기병계) - no forest, no mountains, slow on wasteland; no attack strategies.
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "light_cavalry"
+name = "輕騎兵"
+family = "cavalry"
+tier = 1
+move = 6
+move_type = "horse"
+range = "adjacent4"
+atk = 12
+def = 6
+hp = 500
+hp_growth = 60
+generic = [50, 30, 40]
+strategies = [
+  { level = 8, id = "harass" },
+  { level = 12, id = "encourage" },
+  { level = 20, id = "provoke" },
+]
+promote = { to = "heavy_cavalry", level = 15, item = "horse_armor" }
+sprite = "light_cavalry"
+provokes_counter = true
+desc = "行動迅捷的騎馬部隊。剋制步兵，畏懼弓兵。無法進入森林與山地。"
+
+[[class]]
+id = "heavy_cavalry"
+name = "重騎兵"
+family = "cavalry"
+tier = 2
+move = 5
+move_type = "horse"
+range = "adjacent4"
+atk = 14
+def = 10
+hp = 500
+hp_growth = 60
+generic = [50, 30, 40]
+promote = { to = "guard_cavalry", level = 30, item = "guard_armor" }
+sprite = "heavy_cavalry"
+provokes_counter = true
+desc = "人馬俱甲的騎馬部隊。比輕騎兵慢一些，卻堅實得多。"
+
+[[class]]
+id = "guard_cavalry"
+name = "親衛隊"
+family = "cavalry"
+tier = 3
+move = 6
+move_type = "horse"
+range = "adjacent4"
+atk = 16
+def = 12
+hp = 500
+hp_growth = 60
+generic = [50, 30, 40]
+sprite = "guard_cavalry"
+provokes_counter = true
+desc = "護衛主君的精銳騎兵，攻擊力在所有兵種中名列前茅。"
+
+# ---------------------------------------------------------------------------------------------------
+# Archer line (궁병계)
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "archer"
+name = "弓兵"
+family = "archer"
+tier = 1
+move = 4
+move_type = "foot"
+# Diagonal neighbours plus the four tiles two steps straight out.
+range = "archer"
+atk = 6
+def = 8
+hp = 500
+hp_growth = 40
+generic = [40, 50, 30]
+strategies = [
+  { level = 6, id = "whirlpool" },
+  { level = 12, id = "false_report" },
+  { level = 18, id = "torrent" },
+  { level = 24, id = "encourage" },
+  { level = 28, id = "aid" },
+]
+promote = { to = "crossbow", level = 15, item = "repeater" }
+sprite = "archer"
+desc = "以弓箭作戰的部隊。剋制騎兵，畏懼步兵。無法射擊緊鄰的敵人。"
+
+[[class]]
+id = "crossbow"
+name = "連弩兵"
+family = "archer"
+tier = 2
+move = 4
+move_type = "foot"
+range = "crossbow"
+atk = 12
+def = 8
+hp = 500
+hp_growth = 40
+generic = [40, 50, 30]
+promote = { to = "catapult", level = 30, item = "stone_thrower" }
+sprite = "crossbow"
+desc = "裝備連發弩的部隊。射程寬廣，攻擊力大幅提升。"
+
+[[class]]
+id = "catapult"
+name = "發石車"
+family = "archer"
+tier = 3
+move = 3
+move_type = "foot"
+range = "catapult"
+atk = 16
+def = 10
+hp = 500
+hp_growth = 40
+generic = [40, 50, 30]
+sprite = "catapult"
+desc = "投擲巨石的攻城兵器。行動緩慢，卻能從遠處給予沉重一擊。"
+
+# ---------------------------------------------------------------------------------------------------
+# Bandit line (적병계) - climbs mountains, high troop count, counter-attacks.
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "bandit"
+name = "山賊"
+family = "bandit"
+tier = 1
+move = 4
+move_type = "mountain"
+range = "adjacent4"
+atk = 10
+def = 8
+hp = 800
+hp_growth = 40
+generic = [50, 40, 30]
+strategies = [
+  { level = 3, id = "rockfall" },
+  { level = 8, id = "landslide" },
+  { level = 8, id = "harass" },
+  { level = 12, id = "false_report" },
+  { level = 16, id = "mudflow" },
+  { level = 16, id = "encourage" },
+  { level = 20, id = "aid" },
+  { level = 24, id = "great_rockfall" },
+  { level = 32, id = "great_landslide" }, # (design) level undocumented
+]
+promote = { to = "brigand", level = 15, item = "martial_manual" }
+sprite = "bandit"
+can_counter = true
+provokes_counter = true
+desc = "擅長翻山越嶺的盜匪。兵力眾多，能施展地系策略，遭到近身攻擊時還會反擊。"
+
+[[class]]
+id = "brigand"
+name = "凶賊"
+family = "bandit"
+tier = 2
+move = 4
+move_type = "mountain"
+range = "adjacent8"
+atk = 12
+def = 10
+hp = 800
+hp_growth = 40
+generic = [50, 40, 30]
+promote = { to = "outlaw", level = 30, item = "chivalry_manual" }
+sprite = "brigand"
+can_counter = true
+provokes_counter = true
+desc = "率領凶悍部眾的賊人，可以攻擊周圍八格的敵人。"
+
+[[class]]
+id = "outlaw"
+name = "義賊"
+family = "bandit"
+tier = 3
+move = 4
+move_type = "mountain"
+range = "adjacent8"
+atk = 14
+def = 12
+hp = 800
+hp_growth = 40
+generic = [50, 40, 30]
+sprite = "outlaw"
+can_counter = true
+provokes_counter = true
+desc = "重情重義的俠客集團，賊兵系的最高兵種。"
+
+# ---------------------------------------------------------------------------------------------------
+# Special classes - single tier, no class affinity.
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "martial"
+name = "武術家"
+family = "martial"
+tier = 1
+move = 5
+move_type = "mountain"
+range = "adjacent8"
+atk = 14
+def = 12
+hp = 600
+hp_growth = 50
+generic = [50, 10, 60]
+strategies = [
+  { level = 4, id = "scorch" },
+  { level = 8, id = "fire_dragon" },
+  { level = 16, id = "hellfire" },
+  { level = 24, id = "great_scorch" },      # (design) level undocumented
+  { level = 32, id = "great_fire_dragon" }, # (design) level undocumented
+]
+sprite = "martial"
+can_counter = true
+provokes_counter = true
+desc = "苦練拳腳的武人集團。能翻越山嶺、施展火計，也擅長反擊。"
+
+[[class]]
+id = "tribe"
+name = "異民族"
+family = "tribe"
+tier = 1
+move = 5
+move_type = "mountain"
+range = "adjacent8"
+atk = 14
+def = 16
+hp = 700
+hp_growth = 60
+generic = [60, 10, 50]
+# (design) The PC list is known but none of its levels are; they mirror the martial artists' pattern.
+strategies = [
+  { level = 4, id = "whirlpool" },
+  { level = 8, id = "torrent" },
+  { level = 16, id = "tsunami" },
+  { level = 24, id = "great_whirlpool" },
+  { level = 32, id = "great_torrent" },
+]
+sprite = "tribe"
+provokes_counter = true
+desc = "來自邊疆的剽悍戰士。兵力成長最高，防禦堅實，能施展水計。"
+
+[[class]]
+id = "beast"
+name = "猛獸兵"
+family = "beast"
+tier = 1
+move = 4
+move_type = "mountain"
+range = "adjacent8"
+atk = 16
+def = 6
+hp = 400
+hp_growth = 50
+generic = [70, 10, 40]
+# PC: harass, false report and false troops are known by level 12; the other levels are (design).
+strategies = [
+  { level = 4, id = "harass" },
+  { level = 8, id = "false_report" },
+  { level = 12, id = "false_troops" },
+  { level = 16, id = "provoke" },
+  { level = 24, id = "intimidate" },
+  { level = 32, id = "disguise" },
+]
+sprite = "beast"
+provokes_counter = true
+desc = "驅使猛獸作戰的部隊。攻擊力冠絕全軍，防禦卻很薄弱。擅長擾亂敵軍、打擊士氣。"
+
+# ---------------------------------------------------------------------------------------------------
+# Support classes - half strategy damage, doubled strategy evasion (`strategy_guard`).
+# ---------------------------------------------------------------------------------------------------
+
+[[class]]
+id = "supply"
+name = "輸送隊"
+family = "supply"
+tier = 1
+move = 3
+move_type = "slow"
+range = "adjacent8"
+atk = 4
+def = 4
+hp = 300
+hp_growth = 40
+generic = [10, 70, 10]
+# PC: aid and resupply are known by level 8, relief at 16; the three great heals are (design).
+strategies = [
+  { level = 1, id = "aid" },
+  { level = 8, id = "resupply" },
+  { level = 16, id = "relief" },
+  { level = 24, id = "great_aid" },
+  { level = 32, id = "great_resupply" },
+  { level = 40, id = "great_relief" },
+]
+sprite = "supply"
+strategy_guard = true
+support_exp = 12
+desc = "運送軍糧的部隊。精通所有恢復兵力的策略，也不易受策略所傷。"
+
+[[class]]
+id = "band"
+name = "軍樂隊"
+family = "band"
+tier = 1
+move = 4
+move_type = "slow"
+range = "adjacent4"
+atk = 4
+def = 4
+hp = 300
+hp_growth = 40
+generic = [10, 70, 10]
+# PC: encourage is known by level 8, cheer by 12, inspire at 16; the three great rallies are (design).
+strategies = [
+  { level = 1, id = "encourage" },
+  { level = 12, id = "cheer" },
+  { level = 16, id = "inspire" },
+  { level = 24, id = "great_encourage" },
+  { level = 32, id = "great_cheer" },
+  { level = 40, id = "great_inspire" },
+]
+sprite = "band"
+strategy_guard = true
+mp_aura = true
+support_exp = 12
+desc = "以鼓角激勵將士的部隊。緊鄰的部隊每回合都會恢復策略值（敵軍也不例外）。"
+
+[[class]]
+id = "sorcerer"
+name = "咒術師"
+family = "sorcerer"
+tier = 1
+move = 4
+move_type = "foot"
+range = "adjacent4"
+atk = 4
+def = 4
+hp = 300
+hp_growth = 50
+generic = [5, 80, 50]
+# PC: every strategy except the six single-target HP/morale heals. The levels are undocumented; this
+# (design) schedule unlocks one tier of each family roughly every ten levels.
+strategies = [
+  { level = 1, id = "scorch" },
+  { level = 1, id = "whirlpool" },
+  { level = 1, id = "rockfall" },
+  { level = 1, id = "false_report" },
+  { level = 1, id = "harass" },
+  { level = 1, id = "nurse" },
+  { level = 10, id = "fire_dragon" },
+  { level = 10, id = "torrent" },
+  { level = 10, id = "landslide" },
+  { level = 10, id = "provoke" },
+  { level = 10, id = "great_encourage" },
+  { level = 20, id = "false_troops" },
+  { level = 20, id = "cure" },
+  { level = 20, id = "great_aid" },
+  { level = 20, id = "great_scorch" },
+  { level = 20, id = "great_whirlpool" },
+  { level = 20, id = "great_rockfall" },
+  { level = 30, id = "hellfire" },
+  { level = 30, id = "tsunami" },
+  { level = 30, id = "mudflow" },
+  { level = 30, id = "intimidate" },
+  { level = 30, id = "great_cheer" },
+  { level = 30, id = "great_resupply" },
+  { level = 40, id = "disguise" },
+  { level = 40, id = "revive" },
+  { level = 40, id = "great_fire_dragon" },
+  { level = 40, id = "great_torrent" },
+  { level = 40, id = "great_landslide" },
+  { level = 50, id = "great_inspire" },
+  { level = 50, id = "great_relief" },
+]
+sprite = "sorcerer"
+strategy_guard = true
+desc = "通曉天文道術的謀士部隊。幾乎能施展所有策略，但不擅長正面交戰。"
+
+# ---------------------------------------------------------------------------------------------------
+# Event class
+# ---------------------------------------------------------------------------------------------------
+
+# Civilians only appear in escort and evacuation scenes: they cannot attack or use strategies.
+# (design) The PC troop count and move are undocumented; the console versions use a flat 200 troops.
+[[class]]
+id = "civilian"
+name = "百姓"
+family = "civilian"
+tier = 1
+move = 3
+move_type = "foot"
+range = []
+atk = 0
+def = 0
+hp = 200
+hp_growth = 0
+generic = [0, 0, 0]
+sprite = "civilian"
+desc = "為躲避戰亂而逃難的百姓，沒有作戰能力。"
