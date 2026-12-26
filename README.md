@@ -2,6 +2,10 @@
 
 非官方的同人試玩版，免費分享。與光榮特庫摩（KOEI TECMO）無關。
 
+## 網頁版（不用下載）
+
+直接在瀏覽器玩：https://kwchenm.github.io/sanguo-zhuan-demo/
+
 ## 下載
 
 到 [Releases](../../releases/latest) 下載：
