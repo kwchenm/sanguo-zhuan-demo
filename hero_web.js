@@ -34,6 +34,11 @@
   function register_plugin(importObject) {
     trackPointer();
     // 1 while the pointer is over the canvas and the page has focus, else 0.
+    // 2026-12-27 試玩版：手機（手指操作、短邊小於 600）要放大介面。
+    importObject.env.hero_is_phone = function () {
+      var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      return coarse && Math.min(window.innerWidth, window.innerHeight) < 600 ? 1 : 0;
+    };
     importObject.env.hero_pointer_inside = function () {
       return pointerInside ? 1 : 0;
     };
@@ -241,5 +246,5 @@
     };
   }
 
-  miniquad_add_plugin({ register_plugin: register_plugin, name: "hero_web", version: 5 });
+  miniquad_add_plugin({ register_plugin: register_plugin, name: "hero_web", version: 6 });
 })();

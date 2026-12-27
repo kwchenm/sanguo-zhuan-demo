@@ -35,6 +35,30 @@
     }
     #bar a { color: var(--ink); }
     @media (max-width: 700px) { #bar { justify-content: flex-start; } }
+    #rotate, #info { display: none; }
+    /* 手機直向：請玩家轉橫 */
+    @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+      #rotate {
+        position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 20px; padding: 24px; box-sizing: border-box; background: var(--bg);
+        color: var(--ink); font: 16px/1.7 "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+        text-align: center;
+      }
+      #rotate.off { display: none; }
+      #rotate strong { font-size: 22px; }
+      #rotate button { font: inherit; color: var(--muted); background: none; border: 1px solid var(--muted); border-radius: 6px; padding: 10px 18px; }
+      #rotate a { color: var(--ink); }
+    }
+    /* 寬螢幕手機橫向：收掉下方那條，改在左側黑邊放一顆說明鈕 */
+    @media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) and (min-aspect-ratio: 2/1) {
+      canvas { height: 100%; }
+      #bar { display: none; }
+      #info {
+        display: flex; position: absolute; left: env(safe-area-inset-left, 0px); bottom: 0; z-index: 3;
+        width: 34px; height: 34px; align-items: center; justify-content: center;
+        color: var(--muted); font: 18px sans-serif; text-decoration: none;
+      }
+    }
     #crash {
       position: absolute; inset: 0; z-index: 2; overflow: auto; box-sizing: border-box;
       padding: 24px 16px; background: rgba(11, 13, 20, 0.92); color: var(--ink);
@@ -53,6 +77,13 @@
     <p>載入中… / Loading…</p>
     <noscript>這個遊戲需要 JavaScript 與 WebAssembly。</noscript>
   </div>
+  <div id="rotate">
+    <strong>請把手機轉成橫向</strong>
+    <span>這個遊戲是橫向畫面，直向的字和按鈕太小。<br>若沒有跟著轉，請先關閉手機的「直向鎖定」。</span>
+    <button type="button" onclick="document.getElementById('rotate').className='off'">仍要直向遊玩</button>
+    <a href="legal.html">操作說明與授權聲明</a>
+  </div>
+  <a id="info" href="legal.html" target="_blank" rel="noopener" aria-label="操作說明與授權聲明">ⓘ</a>
   <footer id="bar">
     <span>非官方同人試玩版，與光榮特庫摩無關</span>
     <a href="legal.html#play" target="_blank" rel="noopener">操作說明</a>
