@@ -6,6 +6,18 @@
 
 直接在瀏覽器玩：https://kwchenm.github.io/sanguo-zhuan-demo/
 
+## 30 秒短片
+
+[![播放 30 秒短片](promo/video-poster.jpg)](https://kwchenm.github.io/sanguo-zhuan-demo/promo.mp4)
+
+## 遊戲畫面
+
+| | |
+|---|---|
+| ![單挑華雄](promo/5-duel.jpg) | ![交戰](promo/4-attack.jpg) |
+| ![戰場佈陣](promo/3-battle.jpg) | ![汜水關城鎮](promo/2-town.jpg) |
+| ![開頭畫面](promo/1-title.jpg) | |
+
 ## 下載
 
 到 [Releases](../../releases/latest) 下載：
@@ -25,5 +37,6 @@
 
 - 遊戲引擎：GPL-3.0-or-later，原專案 [jeiel85/eiketsuden-reloaded](https://github.com/jeiel85/eiketsuden-reloaded)。本試玩版是修改版，修改內容與完整引擎原始碼見 `eiketsuden-engine-source.zip`（內含 SOURCE-CHANGES.txt）。
 - 劇本：依公版小說《三國演義》改寫（CC BY-SA 4.0）。
+- 短片音樂："Mountain Emperor" — Kevin MacLeod（incompetech.com），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，有剪輯。
 - 圖片含 AI 生成素材，以及 CC0／CC BY 素材。其他出處見壓縮檔內的 `licenses\CREDITS.md`。
 - 若您是權利人並認為有內容不妥，請開 issue，會立即下架。
