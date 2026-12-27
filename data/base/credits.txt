@@ -1,4 +1,4 @@
-# 復刻版三國傳 試玩版
+# 印象裡的三國志 試玩版
 
 ## 引擎
 Eiketsuden Reloaded contributors（原始引擎）

@@ -4,7 +4,7 @@
 # 格式說明：docs/MODDING.md（資料）、docs/ASSETS.md（圖片與音效）、README_ZH_TW.md（本版說明）。
 
 id = "zh_tw_demo"
-name = "復刻版三國傳 試玩版（第一關）"
+name = "印象裡的三國志 試玩版（第一關）"
 version = "0.1.0"
 authors = ["Eiketsuden Reloaded contributors"]
 license = "CC-BY-SA-4.0（文字）；圖片、字型與語音見 credits.txt"
@@ -35,7 +35,7 @@ main = "fonts/EikSerifTC.ttf"
 small = "fonts/EikSansTC.ttf"
 
 [presentation.title]
-name = "復刻版三國傳"
+name = "印象裡的三國志"
 subtitle = "試玩版 · 第一關　汜水關之戰"
 
 # 出陣準備的城鎮。座標是 gfx/bg/town_garrison.png 的像素；path 從 start 走到店門口，
